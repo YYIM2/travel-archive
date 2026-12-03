@@ -249,7 +249,12 @@
         a { color: var(--ink); text-decoration: none; }
       }
     </style>
-  </head>
+  
+<style>
+/* copy deterrents: no image drag / selection / long-press save */
+img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+</style>
+</head>
   <body>
     <div class="sheet">
     <header class="hero">
@@ -658,5 +663,11 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
       })();
     </script>
-  </body>
+  
+<script>
+/* copy deterrents: block context menu and drag on images */
+document.addEventListener('contextmenu', function (e) { if (e.target && e.target.closest && e.target.closest('img')) { e.preventDefault(); } });
+document.addEventListener('dragstart', function (e) { if (e.target && e.target.tagName === 'IMG') { e.preventDefault(); } });
+</script>
+</body>
 </html>
