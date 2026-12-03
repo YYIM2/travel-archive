@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Archive</title>
+<link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/" />
+<link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/" />
+<link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/" />
+<style>
+  :root { --paper:#faf7f1; --card:#ffffff; --ink:#2b2620; --muted:#8a8175; --line:#e5ddd0; --accent:#9a6a2f; --accent-bg:#f3e9d7; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.7; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 56px; }
+  header { text-align:center; padding:28px 0 8px; }
+  header h1 { font-size:2rem; letter-spacing:.18em; margin:0; font-weight:700; }
+  header p { color:var(--muted); margin:.4em 0 0; font-size:.95rem; }
+  .note { text-align:center; color:var(--muted); font-size:.85rem; margin:14px 0 26px; }
+  h2.section { font-size:1.25rem; border-left:5px solid var(--accent); padding-left:.6em; margin:34px 0 14px; }
+  .latest { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:18px 0 6px; box-shadow:0 2px 10px rgba(90,70,40,.06); }
+  .latest .tag { display:inline-block; background:var(--accent); color:#fff; font-size:.72rem; padding:.15em .7em; border-radius:999px; letter-spacing:.08em; }
+  .latest a { color:var(--ink); text-decoration:none; }
+  .latest a:hover { color:var(--accent); }
+  .latest h3 { margin:.5em 0 .2em; font-size:1.15rem; }
+  .latest p { margin:0; color:var(--muted); font-size:.9rem; }
+  details.region { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:10px 0; padding:4px 18px; }
+  details.region summary { cursor:pointer; font-weight:700; padding:10px 0; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.region summary::-webkit-details-marker { display:none; }
+  details.region summary::after { content:"＋"; color:var(--accent); font-weight:700; }
+  details.region[open ] summary::after { content:"−"; }
+  details.region summary .count { color:var(--muted); font-weight:400; font-size:.8rem; margin-left:.6em; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; padding:6px 0 16px; }
+  .chip { font-size:.9rem; padding:.28em .9em; border-radius:999px; border:1px solid var(--line); background:#fbf9f5; color:#b3a893; cursor:not-allowed; }
+  .chip.off::after { content:"Coming soon"; font-size:.62rem; margin-left:.5em; color:#c4b797; }
+  .pref-block { width:100%; border-top:1px dashed var(--line); padding-top:10px; margin-top:2px; }
+  .pref-block .pref-name { font-weight:700; font-size:.92rem; margin-bottom:6px; }
+  a.area { display:inline-block; font-size:.9rem; padding:.28em .9em; border-radius:999px; border:1px solid var(--accent); background:var(--accent-bg); color:var(--ink); text-decoration:none; font-weight:700; }
+  a.area:hover { background:var(--accent); color:#fff; }
+  a.area small { font-weight:400; color:var(--muted); margin-left:.5em; }
+  a.area:hover small { color:#ffe9c4; }
+  footer { margin-top:44px; text-align:center; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line); padding-top:18px; }
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0V2VYK5H71"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0V2VYK5H71');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang-switch" style="text-align:right;font-size:.85rem;padding:4px 0 0;"><a href="../">日本語</a> | <strong>English</strong></div>
+  <header>
+    <h1>Travel Archive</h1>
+    <p>Travelogues from the places I have visited, organized by region.</p>
+  </header>
+  <p class="note">Only places with articles are active links. Everything else is marked “Coming soon.”</p>
+
+  <div class="latest">
+    <span class="tag">Latest Article</span>
+    <a href="./tokai/gifu/shirakawago/"><h3>Shirakawa-go Travelogue (2 Days, 1 Night)</h3>
+    <p>December 3–4, 2026 / From Kanazawa · Walking the World Heritage gassho-zukuri village</p></a>
+  </div>
+
+  <h2 class="section">Japan</h2>
+
+  <details class="region">
+    <summary>Hokkaido<span class="count">1 prefecture</span></summary>
+    <div class="chips"><span class="chip off">Hokkaido</span></div>
+  </details>
+
+  <details class="region">
+    <summary>Tohoku<span class="count">6 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Aomori</span><span class="chip off">Iwate</span><span class="chip off">Miyagi</span><span class="chip off">Akita</span><span class="chip off">Yamagata</span><span class="chip off">Fukushima</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Kanto<span class="count">7 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Ibaraki</span><span class="chip off">Tochigi</span><span class="chip off">Gunma</span><span class="chip off">Saitama</span><span class="chip off">Chiba</span><span class="chip off">Tokyo</span><span class="chip off">Kanagawa</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Hokuriku<span class="count">3 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Toyama</span><span class="chip off">Ishikawa</span><span class="chip off">Fukui</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Koshinetsu<span class="count">3 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Niigata</span><span class="chip off">Yamanashi</span><span class="chip off">Nagano</span>
+    </div>
+  </details>
+
+  <details class="region" open>
+    <summary>Tokai<span class="count">4 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Shizuoka</span><span class="chip off">Aichi</span><span class="chip off">Mie</span>
+      <div class="pref-block">
+        <div class="pref-name">Gifu</div>
+        <a class="area" href="./tokai/gifu/shirakawago/">Shirakawa-go<small>2026.12.3–4</small></a>
+      </div>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Kansai<span class="count">6 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Shiga</span><span class="chip off">Kyoto</span><span class="chip off">Osaka</span><span class="chip off">Hyogo</span><span class="chip off">Nara</span><span class="chip off">Wakayama</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Chugoku<span class="count">5 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Tottori</span><span class="chip off">Shimane</span><span class="chip off">Okayama</span><span class="chip off">Hiroshima</span><span class="chip off">Yamaguchi</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Shikoku<span class="count">4 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Tokushima</span><span class="chip off">Kagawa</span><span class="chip off">Ehime</span><span class="chip off">Kochi</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Kyushu & Okinawa<span class="count">8 prefectures</span></summary>
+    <div class="chips">
+      <span class="chip off">Fukuoka</span><span class="chip off">Saga</span><span class="chip off">Nagasaki</span><span class="chip off">Kumamoto</span><span class="chip off">Oita</span><span class="chip off">Miyazaki</span><span class="chip off">Kagoshima</span><span class="chip off">Okinawa</span>
+    </div>
+  </details>
+
+  <h2 class="section">Overseas</h2>
+
+  <details class="region">
+    <summary>Asia</summary>
+    <div class="chips">
+      <span class="chip off">South Korea</span><span class="chip off">Taiwan</span><span class="chip off">Thailand</span><span class="chip off">Singapore</span><span class="chip off">Malaysia</span><span class="chip off">Vietnam</span><span class="chip off">Indonesia</span><span class="chip off">India</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Europe</summary>
+    <div class="chips">
+      <span class="chip off">United Kingdom</span><span class="chip off">France</span><span class="chip off">Italy</span><span class="chip off">Spain</span><span class="chip off">Germany</span><span class="chip off">Netherlands</span><span class="chip off">Switzerland</span><span class="chip off">Greece</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>North America</summary>
+    <div class="chips">
+      <span class="chip off">United States</span><span class="chip off">Canada</span><span class="chip off">Mexico</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>South America</summary>
+    <div class="chips">
+      <span class="chip off">Peru</span><span class="chip off">Brazil</span><span class="chip off">Argentina</span><span class="chip off">Chile</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Africa</summary>
+    <div class="chips">
+      <span class="chip off">Egypt</span><span class="chip off">Morocco</span><span class="chip off">Kenya</span><span class="chip off">South Africa</span>
+    </div>
+  </details>
+
+  <details class="region">
+    <summary>Oceania</summary>
+    <div class="chips">
+      <span class="chip off">Australia</span><span class="chip off">New Zealand</span>
+    </div>
+  </details>
+
+  <footer>
+    <p>© 2026 YYIM2 — All text and photographs on this site are copyrighted by the author. Unauthorized reproduction, copying, or redistribution is prohibited.</p>
+  </footer>
+</div>
+</body>
+</html>
