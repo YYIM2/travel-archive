@@ -157,6 +157,14 @@
       .itinerary .d { color: var(--ink); min-width: 0; overflow-wrap: break-word; }
       .itinerary .d small { color: var(--ink-soft); display: block; font-size: 13px; line-height: 1.6; }
 
+      .itinerary li.day-head {
+        display: block; font-weight: 700; color: var(--accent);
+        background: var(--accent-soft, #f3ead9); border-bottom: none;
+        border-radius: 8px; padding: 8px 14px; margin: 10px 0 2px;
+        letter-spacing: .06em;
+      }
+      .itinerary li.day-head:first-child { margin-top: 2px; }
+
       /* ---------- Cost table ---------- */
       .cost { width: 100%; border-collapse: collapse; background: var(--surface);
         border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
@@ -307,6 +315,7 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
       <h2 class="sec">全行程・早見表</h2>
       <div class="itinerary wrap-narrow" style="max-width:760px;">
         <ol>
+          <li class="day-head">1日目（12月3日）</li>
           <li><span class="t">08:40</span><span class="d">金沢駅西口 発<small>高速バス（発車オーライネットで予約）・片道 ¥2,900</small></span></li>
           <li><span class="t">09:53</span><span class="d">白川郷（荻町）着<small>定刻10:05のところ12分早着</small></span></li>
           <li><span class="t">10:13</span><span class="d">荻町城跡展望台</span></li>
@@ -323,8 +332,9 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
           <li><span class="t">15:00</span><span class="d">すみれ荘にチェックイン<small>1泊2食プラン ¥14,230</small></span></li>
           <li><span class="t">18:00</span><span class="d">すみれ荘で夕食<small>飛騨牛の味噌焼き、川魚の塩焼きなど</small></span></li>
           <li><span class="t">夜</span><span class="d">宿の風呂<small>天然温泉「白川の湯」は木曜定休のため</small></span></li>
-          <li><span class="t">2日目 08:50</span><span class="d">白川郷（荻町）発<small>高速バス・片道 ¥2,900</small></span></li>
-          <li><span class="t">2日目 10:05</span><span class="d">金沢駅西口 着（予定）</span></li>
+          <li class="day-head">2日目（12月4日）</li>
+          <li><span class="t">08:50</span><span class="d">白川郷（荻町）発<small>高速バス・片道 ¥2,900</small></span></li>
+          <li><span class="t">10:05</span><span class="d">金沢駅西口 着（予定）</span></li>
         </ol>
       </div>
 
