@@ -259,6 +259,32 @@
         .lightbox { display: none !important; }
         a { color: var(--ink); text-decoration: none; }
       }
+
+      /* ---------- UX update (ui-ux-design skill) ---------- */
+      p.body { max-width: 40em; }
+      .letter p { max-width: 40em; }
+      .subtitle { max-width: 40em; }
+      a:focus-visible, .itin-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 60; }
+      .sticky-bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px;
+        background: var(--surface); border-bottom: 1px solid var(--line); padding: 4px 16px; font-size: 13.5px; }
+      .sticky-bar .sb-title { font-weight: 700; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; padding: 0 4px; }
+      .sticky-bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; white-space: nowrap; }
+      .summary-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px 22px; margin: 22px 0 6px; }
+      .summary-card h2 { font-family: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", serif; font-size: 20px; margin: 0 0 12px; }
+      .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin: 0; }
+      .summary-grid div { border-top: 2px solid var(--teal-soft); padding-top: 6px; }
+      .summary-grid dt { font-size: 12.5px; color: var(--ink-soft); font-weight: 700; letter-spacing: .05em; }
+      .summary-grid dd { margin: 2px 0 0; font-size: 16.5px; font-weight: 700; }
+      .summary-note { font-size: 13px; color: var(--ink-soft); margin: 12px 0 0; }
+      .checklist { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 14px 0 4px; }
+      .checklist ul { list-style: none; margin: 0; padding: 0; }
+      .checklist li { padding: 9px 0 9px 34px; position: relative; border-bottom: 1px dashed var(--line); }
+      .checklist li:last-child { border-bottom: none; }
+      .checklist li::before { content: "☐"; position: absolute; left: 4px; top: 7px; font-size: 19px; color: var(--teal); }
+      .to-top a { min-height: 44px; display: inline-flex; align-items: center; }
     </style>
   
 <style>
@@ -294,6 +320,7 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
 </script>
 </head>
   <body>
+    <div id="progress" aria-hidden="true"></div>
 <nav class="site-nav"><a href="../../../">旅の記録トップ</a><span class="sep">›</span>国内<span class="sep">›</span>東海<span class="sep">›</span>岐阜県<span class="sep">›</span>白川郷</nav>
 <div class="lang-switch" style="max-width:860px;margin:0 auto;padding:8px 20px 0;font-size:.85rem;text-align:right;"><strong>日本語</strong> | <a href="../../../en/tokai/gifu/shirakawago/">English</a></div>
 
@@ -316,6 +343,8 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
       <p class="subtitle">雪と紅葉が重なる季節の境目に、世界遺産・合掌造りの集落を1泊2日で歩いてきました。モデルコース代わりにもなるよう、時系列でまとめています。</p>
     </div>
 
+    <div class="sticky-bar"><a class="sb-title" href="#top">⌂ 白川郷旅行記</a><a href="#itinerary">全行程・早見表</a><a href="#tips">行く人へのコツ</a></div>
+
     <main>
       <div class="wrap-narrow">
         <div class="letter">
@@ -324,7 +353,20 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
         </div>
       </div>
 
-      <h2 class="sec">全行程・早見表</h2>
+      <div class="summary-card wrap-narrow" style="max-width:760px;">
+        <h2>この旅の概要</h2>
+        <dl class="summary-grid">
+          <div><dt>行き先</dt><dd>白川郷（岐阜県・荻町）</dd></div>
+          <div><dt>日程</dt><dd>2026年12月3日〜4日（1泊2日）</dd></div>
+          <div><dt>総費用</dt><dd>¥28,790</dd></div>
+          <div><dt>宿</dt><dd>民宿 すみれ荘（1泊2食）</dd></div>
+          <div><dt>移動</dt><dd>金沢から高速バス（片道¥2,900）</dd></div>
+          <div><dt>見どころ</dt><dd>雪と紅葉の境目・展望台・合掌造り3軒</dd></div>
+        </dl>
+        <p class="summary-note">訪問：2026年12月3日〜4日。料金・時刻はすべて訪問時点のものです。最新情報は各公式サイトでご確認ください。</p>
+      </div>
+
+      <h2 class="sec" id="itinerary">全行程・早見表</h2>
         <p class="itin-hint">各行をタップすると、その項目の詳細へジャンプします。</p>
       <div class="itinerary wrap-narrow" style="max-width:760px;">
         <ol>
@@ -435,8 +477,6 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
           </figure>
         </div>
       </section>
-
-      <p class="to-top"><a href="#top">↑ この記事のトップへ戻る</a></p>
 
       <section>
         <h2 class="sec" id="deai"><span class="time-badge">12:20</span>であい橋と五平餅</h2>
@@ -602,8 +642,6 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
         <p class="body anchor" id="bath">食後の風呂は宿の普通のお風呂で。近くの天然温泉「白川の湯」に行くつもりでしたが、木曜は定休日でした。木曜は合掌造り民家園も休園で、この曜日は「休みの日」が重なります。</p>
       </section>
 
-      <p class="to-top"><a href="#top">↑ この記事のトップへ戻る</a></p>
-
       <section>
         <h2 class="sec">2日目・朝食と帰りのバス</h2>
         <h3 class="subhead" id="breakfast"><span class="time-badge">朝</span>すみれ荘の朝食</h3>
@@ -662,7 +700,7 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
       </section>
 
       <section>
-        <h2 class="sec">行く人へのコツ</h2>
+        <h2 class="sec" id="tips">行く人へのコツ</h2>
         <ul class="tips">
           <li><b>バスは早めに予約。</b>平日でも人気の時間帯は埋まりがち。行きは景色のいいA席（窓側）がおすすめ。帰りもA席を取ると、進行方向が逆になるので反対側の景色（ダムなど）が見えて二度楽しめます。</li>
           <li><b>帰りのバス停は別の場所。</b>到着したバスターミナルではなく、白川郷観光協会を通り抜けた先にあります。出発前に確認を。</li>
@@ -671,6 +709,20 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
           <li><b>冬の木曜は合掌造り民家園が休園。</b>天然温泉「白川の湯」も木曜定休。行程を組むときは曜日に注意を。</li>
           <li><b>宿は観光協会の公式サイトから。</b>白川郷の民宿は楽天トラベルやじゃらんに載っていないことが多いです。宿はほぼ全部 <a href="https://shirakawa-go.gr.jp/stay/" target="_blank" rel="noopener">shirakawa-go.gr.jp/stay</a> に載っているので、そこから検索・予約するのが確実です。</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 class="sec">出発前チェックリスト</h2>
+        <div class="checklist wrap-narrow" style="max-width:760px;">
+          <ul>
+            <li>高速バスを早めに予約した（行き・帰りともA席がおすすめ）</li>
+            <li>現金を用意した（和田家・新助焼きは現金のみ）</li>
+            <li>宿は白川郷観光協会の公式サイトで探した</li>
+            <li>木曜日に行く場合は、休業する施設（民家園・白川の湯）を確認した</li>
+            <li>帰りのバス停の場所を確認した（到着ターミナルとは別の場所）</li>
+            <li>荷物は帰りのバス停そばのコインロッカーに預ける計画を立てた</li>
+          </ul>
+        </div>
       </section>
 
       <div class="closing">
@@ -741,5 +793,16 @@ document.addEventListener('dragstart', function (e) { if (e.target && e.target.t
 </script>
 
 <div class="site-footer-nav"><a href="../../../">← トップページへ戻る</a></div>
-</body>
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
 </html>
