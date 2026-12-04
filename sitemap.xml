@@ -2,26 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yyim2.github.io/travel-archive/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://yyim2.github.io/travel-archive/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://yyim2.github.io/travel-archive/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/contact/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://yyim2.github.io/travel-archive/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/contact/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://yyim2.github.io/travel-archive/tokai/gifu/shirakawago/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/tokai/gifu/shirakawago/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/tokai/gifu/shirakawago/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/tokai/gifu/shirakawago/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://yyim2.github.io/travel-archive/en/tokai/gifu/shirakawago/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/tokai/gifu/shirakawago/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/tokai/gifu/shirakawago/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/tokai/gifu/shirakawago/"/>
     <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
