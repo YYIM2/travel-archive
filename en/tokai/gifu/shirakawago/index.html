@@ -259,6 +259,31 @@
         .lightbox { display: none !important; }
         a { color: var(--ink); text-decoration: none; }
       }
+
+      /* ---------- UX update (ui-ux-design skill) ---------- */
+      p.body { max-width: 68ch; }
+      .letter p { max-width: 68ch; }
+      .subtitle { max-width: 68ch; }
+      a:focus-visible, .itin-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 60; }
+      .sticky-bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px;
+        background: var(--surface); border-bottom: 1px solid var(--line); padding: 4px 16px; font-size: 13.5px; }
+      .sticky-bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; white-space: nowrap; }
+      .sticky-bar .sb-title { font-weight: 700; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+      .summary-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px 22px; margin: 22px 0 6px; }
+      .summary-card h2 { font-family: "Hiragino Mincho ProN", "YuMincho", "Yu Mincho", "Noto Serif JP", serif; font-size: 20px; margin: 0 0 12px; }
+      .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; margin: 0; }
+      .summary-grid div { border-top: 2px solid var(--teal-soft); padding-top: 6px; }
+      .summary-grid dt { font-size: 12.5px; color: var(--ink-soft); font-weight: 700; letter-spacing: .05em; }
+      .summary-grid dd { margin: 2px 0 0; font-size: 16.5px; font-weight: 700; }
+      .summary-note { font-size: 13px; color: var(--ink-soft); margin: 12px 0 0; }
+      .checklist { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 14px 0 4px; }
+      .checklist ul { list-style: none; margin: 0; padding: 0; }
+      .checklist li { padding: 9px 0 9px 34px; position: relative; border-bottom: 1px dashed var(--line); }
+      .checklist li:last-child { border-bottom: none; }
+      .checklist li::before { content: "☐"; position: absolute; left: 4px; top: 7px; font-size: 19px; color: var(--teal); }
     </style>
   
 <style>
@@ -294,6 +319,7 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
 </script>
 </head>
   <body>
+    <div id="progress" aria-hidden="true"></div>
 <nav class="site-nav"><a href="../../../../en/">Travel Archive Home</a><span class="sep">›</span>Japan<span class="sep">›</span>Tokai<span class="sep">›</span>Gifu Prefecture<span class="sep">›</span>Shirakawa-go</nav>
 <div class="lang-switch" style="max-width:860px;margin:0 auto;padding:8px 20px 0;font-size:.85rem;text-align:right;"><a href="../../../../tokai/gifu/shirakawago/">日本語</a> | <strong>English</strong></div>
 
@@ -316,6 +342,8 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
       <p class="subtitle">I spent two days and one night walking the World Heritage gassho-zukuri village at the turning point of the seasons, when snow and autumn leaves overlap. This is the trip in chronological order, so it can also serve as a model itinerary.</p>
     </div>
 
+    <div class="sticky-bar"><a class="sb-title" href="#top">⌂ Shirakawa-go Travelogue</a><a href="#itinerary">Full Itinerary</a><a href="#tips">Tips</a></div>
+
     <main>
       <div class="wrap-narrow">
         <div class="letter">
@@ -324,7 +352,20 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
         </div>
       </div>
 
-      <h2 class="sec">Full Itinerary at a Glance</h2>
+      <div class="summary-card wrap-narrow" style="max-width:760px;">
+        <h2>Trip at a Glance</h2>
+        <dl class="summary-grid">
+          <div><dt>Destination</dt><dd>Shirakawa-go (Ogimachi, Gifu)</dd></div>
+          <div><dt>Dates</dt><dd>Dec 3–4, 2026 (2 days, 1 night)</dd></div>
+          <div><dt>Total cost</dt><dd>¥28,790</dd></div>
+          <div><dt>Stay</dt><dd>Sumire-so minshuku (dinner &amp; breakfast included)</dd></div>
+          <div><dt>Transport</dt><dd>Express bus from Kanazawa (¥2,900 one way)</dd></div>
+          <div><dt>Highlights</dt><dd>Snow-meets-autumn scenery, the observatory, three gassho-zukuri houses</dd></div>
+        </dl>
+        <p class="summary-note">Visited December 3–4, 2026. All prices and times are as of the visit — please check official sites for the latest information.</p>
+      </div>
+
+      <h2 class="sec" id="itinerary">Full Itinerary at a Glance</h2>
         <p class="itin-hint">Tap an item to jump to its details.</p>
       <div class="itinerary wrap-narrow" style="max-width:760px;">
         <ol>
@@ -435,8 +476,6 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
           </figure>
         </div>
       </section>
-
-      <p class="to-top"><a href="#top">↑ Back to the top of this article</a></p>
 
       <section>
         <h2 class="sec" id="deai"><span class="time-badge">12:20</span>Deai Bridge and Gohei Mochi</h2>
@@ -602,8 +641,6 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
         <p class="body anchor" id="bath">After dinner, a bath — just the inn’s regular bath. I had planned to go to the nearby natural hot spring, Shirakawa no Yu, but it is closed on Thursdays. The Gassho-zukuri Minka-en open-air museum is also closed on Thursdays, so closures pile up on this day of the week.</p>
       </section>
 
-      <p class="to-top"><a href="#top">↑ Back to the top of this article</a></p>
-
       <section>
         <h2 class="sec">Day 2 — Breakfast and the Bus Back</h2>
         <h3 class="subhead" id="breakfast"><span class="time-badge">Morning</span>Breakfast at Sumire-so</h3>
@@ -662,7 +699,7 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
       </section>
 
       <section>
-        <h2 class="sec">Tips for Anyone Going</h2>
+        <h2 class="sec" id="tips">Tips for Anyone Going</h2>
         <ul class="tips">
           <li><b>Book the bus early.</b>Popular departures fill up even on weekdays. On the way out, take an A seat (window side) for the scenery. Take an A seat on the way back as well — the direction of travel is reversed, so you get the scenery on the opposite side (the dam and more): both sides in one trip.</li>
           <li><b>The return bus stop is somewhere else.</b>Not the terminal you arrived at — it is beyond the Shirakawa-go Tourism Association building. Check its location before you leave.</li>
@@ -671,6 +708,20 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
           <li><b>In winter, the Gassho-zukuri Minka-en is closed on Thursdays.</b>The natural hot spring Shirakawa no Yu is also closed on Thursdays. Mind the day of the week when planning.</li>
           <li><b>Book lodging via the Tourism Association’s official site.</b>Shirakawa-go minshuku often are not listed on Rakuten Travel or Jalan. Almost all lodgings are listed at <a href="https://shirakawa-go.gr.jp/stay/" target="_blank" rel="noopener">shirakawa-go.gr.jp/stay</a> — search and book there to be sure.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 class="sec">Before You Go — Checklist</h2>
+        <div class="checklist wrap-narrow" style="max-width:760px;">
+          <ul>
+            <li>Booked the express bus early (an A seat is best, both ways)</li>
+            <li>Brought cash (Wada House and Shinsuke-yaki are cash only)</li>
+            <li>Found a minshuku via the Shirakawa-go Tourism Association's official site</li>
+            <li>If going on a Thursday, checked which facilities close (Gassho-zukuri Minka-en, Shirakawa no Yu)</li>
+            <li>Checked where the return bus stop is (a different place from the arrival terminal)</li>
+            <li>Planned to leave luggage in the coin lockers by the return bus stop</li>
+          </ul>
+        </div>
       </section>
 
       <div class="closing">
@@ -741,5 +792,16 @@ document.addEventListener('dragstart', function (e) { if (e.target && e.target.t
 </script>
 
 <div class="site-footer-nav"><a href="../../../../en/">← Back to the Travel Archive home</a></div>
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
 </body>
 </html>
