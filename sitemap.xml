@@ -12,7 +12,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/"/>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://yyim2.github.io/travel-archive/contact/</loc>
@@ -45,6 +45,14 @@
   <url>
     <loc>https://yyim2.github.io/travel-archive/kanto/ibaraki/tsukuba/</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/kanto/ibaraki/tsukuba/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/kanto/ibaraki/tsukuba/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/kanto/ibaraki/tsukuba/"/>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://yyim2.github.io/travel-archive/en/kanto/ibaraki/tsukuba/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yyim2.github.io/travel-archive/kanto/ibaraki/tsukuba/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/kanto/ibaraki/tsukuba/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/kanto/ibaraki/tsukuba/"/>
     <lastmod>2026-12-19</lastmod>
   </url>
