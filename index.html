@@ -36,7 +36,11 @@
   header .tagline { color:var(--muted); margin:.4em 0 0; font-size:.95rem; }
   header .about { color:var(--muted); margin:.6em auto 0; font-size:.85rem; max-width:36em; }
   h2.section { font-size:1.25rem; border-left:5px solid var(--accent); padding-left:.6em; margin:38px 0 14px; }
-  .latest { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:20px 0 6px; box-shadow:0 2px 10px rgba(90,70,40,.07); text-decoration:none; color:var(--ink); }
+  .latest-row { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:20px -20px 6px; padding:4px 20px 10px; }
+  .latest-row::-webkit-scrollbar { display:none; }
+  .latest { flex:0 0 85%; max-width:520px; scroll-snap-align:start; display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(90,70,40,.07); text-decoration:none; color:var(--ink); }
+  @media (min-width:700px) { .latest { flex-basis:62%; } }
+  @media (prefers-reduced-motion:no-preference) { .latest-row { scroll-behavior:smooth; } }
   .latest img { width:100%; height:auto; display:block; aspect-ratio:3/2; object-fit:cover; }
   .latest .body { padding:16px 20px 18px; }
   .latest .tag { display:inline-block; background:var(--accent); color:#fff; font-size:.72rem; padding:.15em .7em; border-radius:999px; letter-spacing:.08em; }
@@ -78,6 +82,7 @@
     <p class="about">実際に訪れた場所だけを、費用と時刻つきで記録する個人の旅行記サイトです。</p>
   </header>
 
+  <div class="latest-row">
   <a class="latest" href="./kanto/ibaraki/tsukuba/">
     <img src="./kanto/ibaraki/tsukuba/photos/hero-01.jpg" alt="筑波山京成ホテルから見た夕焼け。関東平野の夜景の向こうに富士山のシルエット" width="1206" height="678">
     <div class="body">
@@ -87,6 +92,15 @@
       <p class="go">記事を読む →</p>
     </div>
   </a>
+  <a class="latest" href="./tokai/gifu/shirakawago/">
+    <img src="./tokai/gifu/shirakawago/photos/hero-01.jpg" alt="荻町城跡展望台から見た白川郷の合掌造り集落" width="1206" height="904">
+    <div class="body">
+      <h3>白川郷旅行記（1泊2日）</h3>
+      <p>2026年12月3日〜4日 ／ 金沢からバスと徒歩で合掌造りの集落へ ・ 総費用 ¥28,790</p>
+      <p class="go">記事を読む →</p>
+    </div>
+  </a>
+  </div>
 
   <h2 class="section">国内 — 地域から探す</h2>
   <p class="map-note">地図は地域の位置関係の目安です。タップすると、その地域の都道府県リストへ移動します。</p>
