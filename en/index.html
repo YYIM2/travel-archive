@@ -36,7 +36,11 @@
   header .tagline { color:var(--muted); margin:.4em 0 0; font-size:.95rem; }
   header .about { color:var(--muted); margin:.6em auto 0; font-size:.85rem; max-width:36em; }
   h2.section { font-size:1.25rem; border-left:5px solid var(--accent); padding-left:.6em; margin:38px 0 14px; }
-  .latest { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin:20px 0 6px; box-shadow:0 2px 10px rgba(90,70,40,.07); text-decoration:none; color:var(--ink); }
+  .latest-row { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:20px -20px 6px; padding:4px 20px 10px; }
+  .latest-row::-webkit-scrollbar { display:none; }
+  .latest { flex:0 0 85%; max-width:520px; scroll-snap-align:start; display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(90,70,40,.07); text-decoration:none; color:var(--ink); }
+  @media (min-width:700px) { .latest { flex-basis:62%; } }
+  @media (prefers-reduced-motion:no-preference) { .latest-row { scroll-behavior:smooth; } }
   .latest img { width:100%; height:auto; display:block; aspect-ratio:3/2; object-fit:cover; }
   .latest .body { padding:16px 20px 18px; }
   .latest .tag { display:inline-block; background:var(--accent); color:#fff; font-size:.72rem; padding:.15em .7em; border-radius:999px; letter-spacing:.08em; }
@@ -77,6 +81,7 @@
     <p class="about">A personal travel journal — only places I have actually visited, recorded with costs and times.</p>
   </header>
 
+  <div class="latest-row">
   <a class="latest" href="./tokai/gifu/shirakawago/">
     <img src="/travel-archive/tokai/gifu/shirakawago/photos/hero-01.jpg" alt="The gassho-zukuri village of Shirakawa-go from the Ogimachi Castle Ruins Observatory" width="1080" height="720">
     <div class="body">
@@ -86,6 +91,7 @@
       <p class="go">Read the article →</p>
     </div>
   </a>
+  </div>
 
   <h2 class="section">Japan — Browse by Region</h2>
   <p class="map-note">The map shows roughly where each region sits. Tap a region to jump to its list.</p>
