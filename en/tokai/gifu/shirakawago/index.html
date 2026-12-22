@@ -309,7 +309,11 @@
         padding: 16px 20px; margin: 14px 0 6px; font-size: 15px; }
       .notice-box h3 { margin: 0 0 8px; font-size: 16px; }
       .notice-box p { margin: 0; }
-    </style>
+        .sticky-bar{overflow-x:auto;scrollbar-width:none}
+    .sticky-bar::-webkit-scrollbar{display:none}
+    .sticky-bar a{flex-shrink:0}
+    .sticky-bar .sb-title{flex-shrink:0;overflow:visible;text-overflow:clip}
+  </style>
   
 <style>
 /* copy deterrents: no image drag / selection / long-press save */
