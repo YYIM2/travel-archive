@@ -302,7 +302,11 @@
         .lightbox { display: none !important; }
         a { color: var(--ink); text-decoration: none; }
       }
-    .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}</style>
+    .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}    .sticky-bar{overflow-x:auto;scrollbar-width:none}
+    .sticky-bar::-webkit-scrollbar{display:none}
+    .sticky-bar a{flex-shrink:0}
+    .sticky-bar .sb-title{flex-shrink:0;overflow:visible;text-overflow:clip}
+  </style>
   
 <style>
 /* copy deterrents: no image drag / selection / long-press save */
