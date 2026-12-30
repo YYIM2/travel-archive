@@ -65,8 +65,10 @@
   .map-block small { font-weight:400; font-size:.68rem; }
   .map-block.active { background:var(--accent-bg); border-color:var(--accent); color:var(--ink); }
   .map-block.active small { color:var(--accent); font-weight:700; }
-  .map-count { display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:400; font-size:1.15rem; letter-spacing:.04em; line-height:1; }
-  @media (max-width:520px) { .map-count { font-size:1rem; } }
+  .map-count { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.45em; color:var(--muted); font-weight:400; font-size:1.15rem; letter-spacing:.04em; line-height:1; }
+  .map-total { font-size:.92rem; letter-spacing:.02em; line-height:1.3; text-align:center; }
+  .map-total small { display:block; font-size:.68rem; letter-spacing:.1em; }
+  @media (max-width:520px) { .map-count { font-size:1rem; } .map-total { font-size:.82rem; } .map-total small { font-size:.62rem; } }
   .region-row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 18px 14px; margin:10px 0; }
   .region-row h3 { margin:2px 0 4px; font-size:1.02rem; display:flex; align-items:center; gap:.6em; }
   .region-row p { margin:0; color:var(--muted); font-size:.9rem; }
@@ -142,7 +144,7 @@
   <h2 class="section">Japan — Browse by Region</h2>
   <p class="map-note">The map shows roughly where each region sits. Tap a region to jump to its list.</p>
   <div class="region-map">
-      <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="6 of 47 prefectures published">6/47</div>
+      <div class="map-count" style="grid-column:5 / span 2;grid-row:4 / span 2;" role="img" aria-label="6 of 47 prefectures published; total cost of the published Japan articles: ¥196,695"><span>6/47</span><span class="map-total"><small>Japan total</small>¥196,695</span></div>
       <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">Hokkaido<small>Coming soon</small></div>
       <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">Tohoku<small>Coming soon</small></div>
       <a class="map-block active" style="grid-column:5 / span 1;grid-row:3 / span 1;" href="#region-Kanto">Kanto<small>1 article</small></a>
