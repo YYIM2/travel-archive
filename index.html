@@ -47,6 +47,10 @@
   .latest h3 { margin:.45em 0 .15em; font-size:1.2rem; }
   .latest p { margin:0; color:var(--muted); font-size:.9rem; }
   .latest .go { color:var(--accent); font-weight:700; font-size:.9rem; }
+  .series-card { display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin:10px 0; text-decoration:none; color:var(--ink); min-height:44px; box-shadow:0 2px 10px rgba(90,70,40,.07); }
+  .series-card h3 { margin:0 0 .15em; font-size:1.08rem; color:var(--accent); }
+  .series-card p { margin:0; color:var(--muted); font-size:.9rem; }
+  .series-card .go { flex:none; color:var(--accent); font-weight:700; font-size:.95rem; }
   .map-note { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   .region-map { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:6px 0 4px; }
   .map-block { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; padding:6px 2px; min-width:0;
@@ -131,6 +135,16 @@
     </div>
   </a>
   </div>
+
+
+  <h2 class="section">シリーズ</h2>
+  <a class="series-card" href="./series/spring-2025/">
+    <span>
+      <h3>2025年春 岡山〜愛知 9日間の旅 <span class="badge">4/7 公開中</span></h3>
+      <p>2025年4月27日〜5月5日 ／ 岡山・奈良・大阪・和歌山…を県ごとに記録したシリーズ</p>
+    </span>
+    <span class="go">一覧を見る →</span>
+  </a>
 
   <h2 class="section">国内 — 地域から探す</h2>
   <p class="map-note">地図は地域の位置関係の目安です。タップすると、その地域の都道府県リストへ移動します。</p>
