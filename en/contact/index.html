@@ -100,5 +100,19 @@
     <p>© 2026 YYIM2 — All text and photographs on this site are copyrighted by the author. Unauthorized reproduction, copying, or redistribution is prohibited.</p>
   </footer>
 </div>
-</body>
+    <script>
+      /* copy attribution: append source when copying 30 or more characters */
+      document.addEventListener('copy', function (e) {
+        var selection = window.getSelection();
+        var text = selection ? selection.toString() : '';
+        if (!e.clipboardData || Array.from(text).length < 30) return;
+        var canonical = document.querySelector('link[rel="canonical"]');
+        var url = canonical && canonical.href && canonical.href.indexOf('{{') === -1 ? canonical.href : window.location.href.split('#')[0];
+        var isEnglish = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+        var source = isEnglish ? '\n\nSource: Kurumanashi Tabi Log ' + url : '\n\n出典: 車なし旅ログ ' + url;
+        e.clipboardData.setData('text/plain', text + source);
+        e.preventDefault();
+      });
+    </script>
+  </body>
 </html>
