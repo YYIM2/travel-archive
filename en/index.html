@@ -47,6 +47,10 @@
   .latest h3 { margin:.45em 0 .15em; font-size:1.2rem; }
   .latest p { margin:0; color:var(--muted); font-size:.9rem; }
   .latest .go { color:var(--accent); font-weight:700; font-size:.9rem; }
+  .series-card { display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin:10px 0; text-decoration:none; color:var(--ink); min-height:44px; box-shadow:0 2px 10px rgba(90,70,40,.07); }
+  .series-card h3 { margin:0 0 .15em; font-size:1.08rem; color:var(--accent); }
+  .series-card p { margin:0; color:var(--muted); font-size:.9rem; }
+  .series-card .go { flex:none; color:var(--accent); font-weight:700; font-size:.95rem; }
   .map-note { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   .region-map { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:6px 0 4px; }
   .map-block { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; padding:6px 2px; min-width:0;
@@ -131,6 +135,16 @@
     </div>
   </a>
   </div>
+
+
+  <h2 class="section">Series</h2>
+  <a class="series-card" href="./series/spring-2025/">
+    <span>
+      <h3>Spring 2025: Nine Days from Okayama to Aichi <span class="badge">4 of 7 published</span></h3>
+      <p>April 27 – May 5, 2025 / A prefecture-by-prefecture series: Okayama, Nara, Osaka, Wakayama…</p>
+    </span>
+    <span class="go">View series →</span>
+  </a>
 
   <h2 class="section">Japan — Browse by Region</h2>
   <p class="map-note">The map shows roughly where each region sits. Tap a region to jump to its list.</p>
