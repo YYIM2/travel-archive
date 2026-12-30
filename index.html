@@ -64,6 +64,8 @@
   .map-block small { font-weight:400; font-size:.68rem; }
   .map-block.active { background:var(--accent-bg); border-color:var(--accent); color:var(--ink); }
   .map-block.active small { color:var(--accent); font-weight:700; }
+  .map-count { display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:700; font-size:1.55rem; letter-spacing:.04em; line-height:1; }
+  @media (max-width:520px) { .map-count { font-size:1.25rem; } }
   .region-row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 18px 14px; margin:10px 0; }
   .region-row h3 { margin:2px 0 4px; font-size:1.02rem; display:flex; align-items:center; gap:.6em; }
   .region-row p { margin:0; color:var(--muted); font-size:.9rem; }
@@ -140,6 +142,7 @@
   <h2 class="section">国内 — 地域から探す</h2>
   <p class="map-note">地図は地域の位置関係の目安です。タップすると、その地域の都道府県リストへ移動します。</p>
   <div class="region-map">
+      <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="公開中の都道府県 6/47">6/47</div>
       <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">北海道<small>準備中</small></div>
       <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">東北<small>準備中</small></div>
       <a class="map-block active" style="grid-column:5 / span 1;grid-row:3 / span 1;" href="#region-関東">関東<small>1記事</small></a>
