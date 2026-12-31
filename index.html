@@ -51,7 +51,6 @@
   .series-card h3 { margin:0 0 .15em; font-size:1.08rem; color:var(--accent); }
   .series-card p { margin:0; color:var(--muted); font-size:.9rem; }
   .series-card .go { flex:none; color:var(--accent); font-weight:700; font-size:.95rem; }
-  .map-note { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   .region-map { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:6px 0 4px; }
   .map-block { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; padding:6px 2px; min-width:0;
     background:#f3eee5; border:1px solid #d8cdbb; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3;
@@ -270,7 +269,6 @@
 
 
   <h2 class="section" id="domestic-map" tabindex="-1">国内 — 地域から探す</h2>
-  <p class="map-note">色のついた地域をタップすると、その地域の都道府県リストが開きます。地域名の見出しをタップしても開閉できます。</p>
   <div class="region-map" id="domestic-region-map">
       <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="公開中の都道府県 8/47"><span>8/47</span></div>
       <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">北海道</div>
@@ -329,9 +327,9 @@
       <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">鳥取県</span><span class="pref-chip">島根県</span><span class="pref-chip">広島県</span><span class="pref-chip">山口県</span></p>
       </div>
     </section>
+  </div>
 
   <h2 class="section" id="overseas-section">海外</h2>
-  <p class="map-note">色のついた大陸をタップすると、その大陸の記事リストが開きます。大陸名の見出しをタップしても開閉できます。</p>
     <div class="world-map">
     <svg viewBox="0 0 720 360" role="group" aria-label="世界地図（六大州）">
       <rect class="ocean" x="0" y="0" width="720" height="360" rx="10"></rect>
@@ -402,8 +400,6 @@
         <text x="608" y="272">オセアニア</text>
       </g>
     </svg>
-  </div>
-
   </div>
 
   <div class="region-accordion" id="overseas-accordion">
