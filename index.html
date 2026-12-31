@@ -222,7 +222,7 @@
     <span class="go">一覧を見る →</span>
   </a>
 
-  <h2 class="section">海外</h2>
+  <h2 class="section" id="overseas-section">海外</h2>
   <p class="map-note">海外の記事は準備中です。</p>
   <div class="region-map">
       <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">北アメリカ</div>
@@ -241,12 +241,12 @@
 </div>
 <a class="back-to-map" href="#domestic-map" hidden>↑ 地図に戻る</a>
     <script>
-      /* back-to-map: show only while the region list is on screen */
+      /* back-to-map: show from region list through series, hide at map and overseas */
       (function () {
         var btn = document.querySelector('.back-to-map');
         var map = document.getElementById('domestic-map');
         var rows = document.querySelectorAll('.region-row');
-        var end = document.getElementById('series-section');
+        var end = document.getElementById('overseas-section');
         if (!btn || !map || !rows.length || !end) return;
         var ticking = false;
         function update() {
@@ -257,7 +257,7 @@
           var endTop = end.getBoundingClientRect().top;
           var mapEl = document.getElementById('domestic-region-map');
           var mapBottom = mapEl ? mapEl.getBoundingClientRect().bottom : map.getBoundingClientRect().bottom;
-          var show = listTop < vh * 0.85 && listBottom > 0 && endTop > vh * 0.5 && mapBottom < 0;
+          var show = listTop < vh * 0.85 && endTop > vh * 0.5 && mapBottom < 0;
           btn.hidden = !show;
         }
         function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
