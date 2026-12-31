@@ -190,9 +190,9 @@
       .itinerary a.itin-a::after { content: "\203A"; color: var(--ink-soft); font-weight: 700; }
       .itinerary a.itin-a:active { background: var(--accent-soft); }
     #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
-    .sticky-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;background:var(--surface);border-bottom:1px solid var(--line);padding:4px 16px;font-size:13.5px}
-    .sticky-bar a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700;white-space:nowrap}
-    .sticky-bar .sb-title{margin-right:auto;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+    .sticky-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:4px;background:var(--surface);border-bottom:1px solid var(--line);padding:4px 12px;font-size:13.5px;overflow:hidden}
+    .sticky-bar a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700;white-space:nowrap;flex:none}
+    .sticky-bar .sb-title{flex:1 1 auto;min-width:0;margin-right:auto;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
     .summary-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin:22px 0 6px}
     .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:0}
     .summary-grid div{border-top:2px solid var(--teal-soft);padding-top:6px}
@@ -301,11 +301,7 @@
         .lightbox { display: none !important; }
         a { color: var(--ink); text-decoration: none; }
       }
-    .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}    .sticky-bar{overflow-x:auto;scrollbar-width:none}
-    .sticky-bar::-webkit-scrollbar{display:none}
-    .sticky-bar a{flex-shrink:0}
-    .sticky-bar .sb-title{flex-shrink:0;overflow:visible;text-overflow:clip}
-  </style>
+    .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}  </style>
 <style>
 /* copy deterrents: no image drag / selection / long-press save */
 img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
