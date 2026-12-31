@@ -310,7 +310,21 @@
         padding: 16px 20px; margin: 14px 0 6px; font-size: 15px; }
       .notice-box h3 { margin: 0 0 8px; font-size: 16px; }
       .notice-box p { margin: 0; }
-  </style>
+  /* 関連記事（generate_related.py が生成。手で編集しない） */
+.related{margin:36px 0 0}
+.related h2.sec{font-size:1.25rem;border-left:5px solid var(--accent,#9a6a2f);padding-left:.6em;margin:0 0 14px}
+.related-list{display:grid;gap:12px}
+@media(min-width:700px){.related-list{grid-template-columns:repeat(3,1fr)}}
+.related-card{display:flex;background:var(--card,#fff);border:1px solid var(--line,#e5ddd0);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(90,70,40,.07);text-decoration:none;color:var(--ink,#2b2620);min-height:44px}
+@media(min-width:700px){.related-card{flex-direction:column}}
+.related-card img{width:118px;height:88px;flex:none;align-self:center;object-fit:cover;display:block;margin:12px 0 12px 12px;border-radius:10px}
+@media(min-width:700px){.related-card img{width:100%;height:auto;aspect-ratio:3/2;margin:0;border-radius:0}}
+.related-card .body{padding:12px 16px 14px;min-width:0}
+.related-card .why{display:inline-block;background:var(--accent-bg,#f3e9d7);color:var(--accent-text,#8a5a1e);font-size:.72rem;font-weight:700;padding:.15em .7em;border-radius:999px;letter-spacing:.05em}
+.related-card h3{margin:.4em 0 .15em;font-size:1.05rem;line-height:1.45}
+.related-card p{margin:0;color:var(--muted,#6e6455);font-size:.88rem;line-height:1.6}
+.related-card .go{color:var(--accent,#9a6a2f);font-weight:700;font-size:.88rem;margin-top:.35em}
+</style>
   
 <style>
 /* copy deterrents: no image drag / selection / long-press save */
@@ -722,6 +736,40 @@ img { -webkit-user-drag: none; -khtml-user-drag: none; user-select: none; -webki
         <p class="serif" style="font-size:19px;">―― おわり ――</p>
         <p>土浦・つくば・筑波山の2泊3日、記録に残っている費用の合計は¥40,912でした。船の欠航も含めて、公共交通と徒歩だけで十分回れる旅でした。</p>
       </div>
+        <!-- related:start -->
+    <section class="related" aria-labelledby="related-heading">
+      <h2 class="sec" id="related-heading">関連記事</h2>
+      <div class="related-list">
+      <a class="related-card" href="https://yyim2.github.io/travel-archive/asia/malaysia/kuala-lumpur/">
+        <img src="https://yyim2.github.io/travel-archive/asia/malaysia/kuala-lumpur/photos/hero.jpg" alt="バトゥ洞窟の金のムルガン像と虹色の階段" loading="lazy">
+        <div class="body">
+          <span class="why">新着記事</span>
+          <h3>クアラルンプール旅行記（3泊4日）</h3>
+          <p>2026年9月21日〜24日 ／ バトゥ洞窟・チャイナタウン・ペトロナス・ツイン・タワー・マラッカ日帰り ・ 費用 約¥86,240</p>
+          <p class="go">記事を読む →</p>
+        </div>
+      </a>
+      <a class="related-card" href="https://yyim2.github.io/travel-archive/asia/singapore/singapore/">
+        <img src="https://yyim2.github.io/travel-archive/asia/singapore/singapore/photos/hero-supertree.jpg" alt="赤く点灯するスーパーツリーとマリーナベイ・サンズ" loading="lazy">
+        <div class="body">
+          <span class="why">新着記事</span>
+          <h3>シンガポール旅行記（2泊3日）</h3>
+          <p>2026年9月24日〜26日 ／ チャイナタウンの寺院・植物園・国立蘭園・マリーナベイの夜景 ・ 費用 約¥154,503</p>
+          <p class="go">記事を読む →</p>
+        </div>
+      </a>
+      <a class="related-card" href="https://yyim2.github.io/travel-archive/tokai/aichi/inuyama/">
+        <img src="https://yyim2.github.io/travel-archive/tokai/aichi/inuyama/photos/hero-01.jpg" alt="石垣の上に建つ犬山城天守を正面から見上げる" loading="lazy">
+        <div class="body">
+          <span class="why">新着記事</span>
+          <h3>犬山旅行記（日帰り）</h3>
+          <p>2025年5月5日 ／ 犬山城・針綱神社・名古屋 ・ 費用 ¥14,725</p>
+          <p class="go">記事を読む →</p>
+        </div>
+      </a>
+      </div>
+    </section>
+    <!-- related:end -->
     </main>
 
     <footer>
