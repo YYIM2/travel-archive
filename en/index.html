@@ -126,6 +126,7 @@
   <nav class="anchor-chips" aria-label="Page navigation">
     <a href="#latest" data-section="latest">Latest</a>
     <a href="#domestic-map" data-section="domestic-map">Japan Map</a>
+    <a href="#overseas-section" data-section="overseas-section">Overseas</a>
     <a href="#series-section" data-section="series-section">Series</a>
   </nav>
   <style>
@@ -165,10 +166,10 @@
       scroll-margin-top:72px;
     }
     @media (max-width:520px) {
-      .anchor-chips { padding:6px 12px; gap:12px; justify-content:space-evenly; }
+      .anchor-chips { padding:6px 8px; gap:6px; justify-content:space-evenly; }
       .anchor-chips a:first-child { margin-left:0; }
       .anchor-chips a:last-child { margin-right:0; }
-      .anchor-chips a { padding:0 13px; font-size:.9rem; }
+      .anchor-chips a { padding:0 10px; font-size:.88rem; }
     }
     @media (prefers-reduced-motion:no-preference) {
       html { scroll-behavior:smooth; }
@@ -177,10 +178,18 @@
   </style>
 
   <div class="latest-row" id="latest">
-  <a class="latest" href="./kinki/wakayama/shirahama-kumano/">
-    <img src="./kinki/wakayama/shirahama-kumano/photos/hero-01.jpg" alt="Great torii of Oyunohara seen from the approach" width="1206" height="1351">
+  <a class="latest" href="./asia/singapore/singapore/">
+    <img src="/travel-archive/asia/singapore/singapore/photos/hero-supertree.jpg" alt="Supertrees lit red with Marina Bay Sands behind" width="1600" height="1200">
     <div class="body">
       <span class="tag">Latest Article</span>
+      <h3>Singapore Travelogue (3 Days, 2 Nights)</h3>
+      <p>September 24–26, 2026 / Chinatown temples, Botanic Gardens, National Orchid Garden and Marina Bay at night · Cost about ¥154,503</p>
+      <p class="go">Read the article →</p>
+    </div>
+  </a>
+  <a class="latest" href="./kinki/wakayama/shirahama-kumano/">
+    <img src="/travel-archive/kinki/wakayama/shirahama-kumano/photos/hero-01.jpg" alt="Great torii of Oyunohara seen from the approach" width="1206" height="1351">
+    <div class="body">
       <h3>Shirahama &amp; Kumano Travelogue (3 Days, 2 Nights)</h3>
       <p>May 1-3, 2025 / Toretore Market, Sandanbeki, Senjojiki, Kumano Hongu Taisha and Shingu · Cost ¥34,259</p>
       <p class="go">Read the article →</p>
@@ -280,19 +289,11 @@
       </ul>
       <p class="unpublished"><span class="unpublished-label">Not yet published:</span><span class="pref-chip">Tottori</span><span class="pref-chip">Shimane</span><span class="pref-chip">Hiroshima</span><span class="pref-chip">Yamaguchi</span></p>
     </section>
-  <h2 class="section" id="series-section" tabindex="-1">Series</h2>
-  <a class="series-card" href="./series/spring-2025/">
-    <span>
-      <h3>Spring 2025: Nine Days from Okayama to Aichi <span class="badge">7 of 7 published</span></h3>
-      <p>April 27 – May 5, 2025 / A prefecture-by-prefecture series: Okayama, Nara, Osaka, Wakayama, Mie, Gifu and Aichi</p>
-    </span>
-    <span class="go">View series →</span>
-  </a>
 
   <h2 class="section" id="overseas-section">Overseas</h2>
-  <p class="map-note">Overseas articles are coming soon.</p>
+  <p class="map-note">Tap a highlighted continent to jump to its article list.</p>
     <div class="world-map">
-    <svg viewBox="0 0 720 360" role="img" aria-label="World map (six continents)">
+    <svg viewBox="0 0 720 360" role="group" aria-label="World map (six continents)">
       <rect class="ocean" x="0" y="0" width="720" height="360" rx="10"></rect>
       <!-- 経緯線（地図らしさの下地） -->
       <path class="graticule" d="M40 0 V360 M100 0 V360 M160 0 V360 M220 0 V360 M280 0 V360 M340 0 V360 M400 0 V360 M460 0 V360 M520 0 V360 M580 0 V360 M640 0 V360 M700 0 V360"></path>
@@ -300,7 +301,7 @@
       <path class="equator" d="M0 201 H720"></path>
 
       <!-- アジア（大きい順に描き、小さい大陸を上に重ねる） -->
-      <g class="continent" id="c-asia">
+      <a class="continent active" id="c-asia" href="#overseas-asia" aria-label="Browse articles in Asia">
         <rect class="hit" x="415" y="15" width="300" height="190"></rect>
         <path class="land" d="M464 32 L490 24 L520 17 L550 12 L580 22 L620 24 L660 29 L696 39 L696 44 L680 54 L664 54 L656 74 L652 59 L624 56 L622 78 L610 91 L600 98 L598 108 L598 115 L592 108 L584 108 L580 118 L584 127 L576 140 L560 152 L556 162 L558 172 L552 179 L546 186 L540 184 L540 196 L546 198 L542 189 L536 176 L534 164 L528 159 L524 149 L516 147 L512 152 L500 164 L494 181 L484 154 L472 140 L462 140 L454 137 L452 137 L458 147 L450 159 L436 167 L426 172 L424 164 L418 149 L410 132 L408 125 L412 113 L400 113 L394 110 L394 100 L412 100 L420 96 L434 93 L442 86 L450 76 L456 66 L460 49 Z"></path>
         <path class="land" d="M530 189 L538 196 L548 208 L552 216 L546 211 L536 198 L530 191 Z"></path>
@@ -311,8 +312,9 @@
         <path class="land" d="M620 98 L626 98 L630 93 L624 91 L620 93 Z"></path>
         <path class="land" d="M580 157 L584 162 L584 169 L582 174 L580 169 L578 162 Z"></path>
         <path class="land" d="M500 176 L504 179 L502 186 L500 184 Z"></path>
-        <text x="565" y="100">Asia</text>
-      </g>
+        <text x="565" y="92">Asia</text>
+        <text class="count" x="565" y="118">1 article</text>
+      </a>
 
       <!-- 北アメリカ -->
       <g class="continent" id="c-north-america">
@@ -361,6 +363,22 @@
       </g>
     </svg>
   </div>
+
+    <section class="region-row" id="overseas-asia">
+      <h3 tabindex="-1">Asia <span class="badge">1 article</span></h3>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">Singapore</span><span class="article-links"><a class="area-link" href="./asia/singapore/singapore/">Singapore (3 Days, 2 Nights)</a></span></li>
+      </ul>
+    </section>
+
+  <h2 class="section" id="series-section" tabindex="-1">Series</h2>
+  <a class="series-card" href="./series/spring-2025/">
+    <span>
+      <h3>Spring 2025: Nine Days from Okayama to Aichi <span class="badge">7 of 7 published</span></h3>
+      <p>April 27 – May 5, 2025 / A prefecture-by-prefecture series: Okayama, Nara, Osaka, Wakayama, Mie, Gifu and Aichi</p>
+    </span>
+    <span class="go">View series →</span>
+  </a>
 
   <footer>
     <p><a href="./contact/">Work With Me — Advertising &amp; PR Requests</a></p>
@@ -416,9 +434,11 @@
           var probe = window.scrollY + 72 + 40;
           var mapBottom = domesticMap.getBoundingClientRect().bottom + window.scrollY;
           var overseasTop = absTop(overseas);
+          var seriesTop = seriesSection ? absTop(seriesSection) : Infinity;
+          var inReturnZone = (probe >= mapBottom && probe < overseasTop) || probe >= seriesTop;
           if (mode === 'undo') {
             /* invalidate: manually back in the region/series zone, or a full screen away from the map */
-            if ((probe >= mapBottom && probe < overseasTop) ||
+            if (inReturnZone ||
                 Math.abs(window.scrollY - mapArrivalY) >= window.innerHeight) {
               clearUndo();
             } else {
@@ -426,7 +446,7 @@
               return;
             }
           }
-          if (probe >= mapBottom && probe < overseasTop) backToMap.removeAttribute('hidden');
+          if (inReturnZone) backToMap.removeAttribute('hidden');
           else backToMap.setAttribute('hidden', '');
         }
         var ticking = false;
@@ -513,7 +533,7 @@
           });
         });
         /* tapping a map region invalidates a pending undo */
-        Array.prototype.forEach.call(document.querySelectorAll('.region-map a.map-block'), function (link) {
+        Array.prototype.forEach.call(document.querySelectorAll('.region-map a.map-block, .world-map a.continent'), function (link) {
           link.addEventListener('click', function () {
             cancelPending();
             clearUndo();
