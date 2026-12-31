@@ -54,7 +54,7 @@
   .map-note { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   .region-map { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:6px 0 4px; }
   .map-block { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; padding:6px 2px; min-width:0;
-    background:transparent; border:1px solid transparent; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3;
+    background:#f3eee5; border:1px solid #d8cdbb; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3;
     overflow-wrap:anywhere; }
   @media (max-width:520px) {
     .region-map { gap:6px; }
@@ -62,7 +62,7 @@
     .map-block small { font-size:.7rem; }
   }
   .map-block small { font-weight:400; font-size:.72rem; }
-  .map-block.active { background:var(--accent-bg); border-color:var(--accent); color:var(--ink); }
+  .map-block.active { background:var(--accent-bg); border:2px solid var(--accent); color:var(--ink); }
   .map-block.active small { color:var(--accent-text); font-weight:700; }
   .map-count { display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:400; font-size:1.15rem; letter-spacing:.04em; line-height:1; }
   @media (max-width:520px) { .map-count { font-size:1rem; } }
@@ -83,6 +83,11 @@
     .pref-row { grid-template-columns:1fr; gap:4px; }
     .pref-name { padding-top:2px; }
   }
+  #domestic-map { scroll-margin-top:16px; }
+  .back-to-map { position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:50; display:inline-flex; align-items:center; min-height:48px; padding:10px 18px; border-radius:999px; background:var(--ink); color:#fff; font-weight:700; font-size:.92rem; text-decoration:none; box-shadow:0 4px 16px rgba(43,38,32,.28); }
+  .back-to-map[hidden] { display:none; }
+  .back-to-map:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  @media (prefers-reduced-motion:no-preference) { .back-to-map { transition:opacity .2s ease; } }
   footer { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem; }
   footer a { color:var(--accent); }
 .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}</style>
@@ -157,9 +162,9 @@
   </div>
 
 
-  <h2 class="section">国内 — 地域から探す</h2>
-  <p class="map-note">地図は地域の位置関係の目安です。タップすると、その地域の都道府県リストへ移動します。</p>
-  <div class="region-map">
+  <h2 class="section" id="domestic-map" tabindex="-1">国内 — 地域から探す</h2>
+  <p class="map-note">色のついた地域をタップすると、その地域の都道府県リストへ移動します。</p>
+  <div class="region-map" id="domestic-region-map">
       <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="公開中の都道府県 8/47"><span>8/47</span></div>
       <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">北海道</div>
       <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">東北</div>
@@ -208,7 +213,7 @@
       </ul>
       <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">鳥取県</span><span class="pref-chip">島根県</span><span class="pref-chip">広島県</span><span class="pref-chip">山口県</span></p>
     </section>
-  <h2 class="section">シリーズ</h2>
+  <h2 class="section" id="series-section">シリーズ</h2>
   <a class="series-card" href="./series/spring-2025/">
     <span>
       <h3>2025年春 岡山〜愛知 9日間の旅 <span class="badge">7/7 公開中</span></h3>
@@ -234,6 +239,40 @@
     <p>© 2026 YYIM2 ― 本サイトの文章および写真の著作権は作者に帰属します。無断転載・複製・再配布を禁じます。</p>
   </footer>
 </div>
+<a class="back-to-map" href="#domestic-map" hidden>↑ 地図に戻る</a>
+    <script>
+      /* back-to-map: show only while the region list is on screen */
+      (function () {
+        var btn = document.querySelector('.back-to-map');
+        var map = document.getElementById('domestic-map');
+        var rows = document.querySelectorAll('.region-row');
+        var end = document.getElementById('series-section');
+        if (!btn || !map || !rows.length || !end) return;
+        var ticking = false;
+        function update() {
+          ticking = false;
+          var vh = window.innerHeight;
+          var listTop = rows[0].getBoundingClientRect().top;
+          var listBottom = rows[rows.length - 1].getBoundingClientRect().bottom;
+          var endTop = end.getBoundingClientRect().top;
+          var mapEl = document.getElementById('domestic-region-map');
+          var mapBottom = mapEl ? mapEl.getBoundingClientRect().bottom : map.getBoundingClientRect().bottom;
+          var show = listTop < vh * 0.85 && listBottom > 0 && endTop > vh * 0.5 && mapBottom < 0;
+          btn.hidden = !show;
+        }
+        function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          map.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          map.focus({ preventScroll: true });
+          history.replaceState(null, '', '#domestic-map');
+        });
+        update();
+      })();
+    </script>
     <script>
       /* copy attribution: append source when copying 30 or more characters */
       document.addEventListener('copy', function (e) {
