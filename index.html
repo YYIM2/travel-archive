@@ -103,6 +103,38 @@
   .world-map a.continent { cursor:pointer; }
   .world-map a.continent:focus-visible { outline:none; }
   .world-map a.continent:focus-visible .land { stroke:var(--accent-text); stroke-width:4.5; }
+
+  /* === region accordion (2026-12-31): 2-column compact headers, exclusive === */
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .region-accordion { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:8px; row-gap:0; margin:10px 0 2px; }
+  @media (min-width:720px) { .region-accordion { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:359px) { .region-accordion { grid-template-columns:minmax(0,1fr); } }
+  /* section is display:contents so heading cells + full-width panel are grid items;
+     JS pins each heading to its pair row, so opening never moves a heading */
+  .region-accordion .region-row { display:contents; }
+  .region-accordion .region-row h3 { margin:0 0 8px; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .region-accordion .region-panel { grid-column:1 / -1; margin:0 0 8px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  /* plain hidden + explicit display:none: hidden=until-found keeps the panel box
+     (content-visibility:hidden) so padding/border/background show as a white strip
+     when closed, and reveal was unreliable on iOS Safari (2026-12-31) */
+  .region-accordion .region-panel[hidden] { display:none !important; }
+  .region-toggle {
+    display:flex; align-items:center; gap:6px; width:100%; min-height:44px;
+    padding:6px 12px; background:none; border:0; cursor:pointer; text-align:left;
+    font:inherit; font-size:.98rem; font-weight:700; color:var(--ink); line-height:1.3;
+  }
+  .region-toggle .region-name { min-width:0; }
+  .region-toggle .badge { flex:none; padding:.1em .5em; }
+  .region-toggle:hover { background:var(--paper); }
+  .region-toggle:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+  .region-toggle .chev { margin-left:auto; flex:none; color:var(--accent-text); font-size:1rem; line-height:1; transition:transform .18s ease; }
+  .region-toggle[aria-expanded="true"] { background:var(--accent-bg); }
+  .region-toggle[aria-expanded="true"] .chev { transform:rotate(180deg); }
+  .region-panel { padding:2px 18px 16px; }
+  .region-panel .region-sub-line { color:var(--muted); font-size:.85rem; margin:10px 0 2px; }
+  @media (max-width:520px) { .region-panel { padding:2px 14px 14px; } }
+  @media (prefers-reduced-motion:reduce) { .region-toggle .chev { transition:none; } }
+  @media print { .region-accordion{display:block;} .region-accordion .region-row{display:block;} .region-accordion .region-panel[hidden] { display:block !important; } .back-to-map,.anchor-chips{display:none !important;} }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0V2VYK5H71"></script>
@@ -238,7 +270,7 @@
 
 
   <h2 class="section" id="domestic-map" tabindex="-1">国内 — 地域から探す</h2>
-  <p class="map-note">色のついた地域をタップすると、その地域の都道府県リストへ移動します。</p>
+  <p class="map-note">色のついた地域をタップすると、その地域の都道府県リストが開きます。地域名の見出しをタップしても開閉できます。</p>
   <div class="region-map" id="domestic-region-map">
       <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="公開中の都道府県 8/47"><span>8/47</span></div>
       <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">北海道</div>
@@ -253,44 +285,53 @@
       <div class="map-block" style="grid-column:1 / span 1;grid-row:4 / span 2;">九州・沖縄</div>
   </div>
 
-    <section class="region-row" id="region-関東">
-      <h3 tabindex="-1">関東 <span class="badge">1記事</span></h3>
+  <div class="region-accordion" id="domestic-accordion">
+    <section class="region-row" id="region-関東" data-accordion-group="domestic">
+      <h3><button type="button" class="region-toggle" id="toggle-region-関東" aria-expanded="false" aria-controls="panel-region-関東"><span class="region-name">関東</span><span class="badge" aria-hidden="true">1</span><span class="sr-only">1記事</span><span class="chev" aria-hidden="true">▾</span></button></h3>
+      <div class="region-panel" id="panel-region-関東" role="region" aria-labelledby="toggle-region-関東" hidden>
       <ul class="pref-list">
         <li class="pref-row"><span class="pref-name">茨城県</span><span class="article-links"><a class="area-link" href="./kanto/ibaraki/tsukuba/">つくば（2泊3日）</a></span></li>
       </ul>
       <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">東京都</span><span class="pref-chip">神奈川県</span><span class="pref-chip">千葉県</span><span class="pref-chip">埼玉県</span><span class="pref-chip">群馬県</span><span class="pref-chip">栃木県</span></p>
+      </div>
     </section>
 
-    <section class="region-row" id="region-東海">
-      <h3 tabindex="-1">東海 <span class="badge">4記事</span></h3>
+    <section class="region-row" id="region-東海" data-accordion-group="domestic">
+      <h3><button type="button" class="region-toggle" id="toggle-region-東海" aria-expanded="false" aria-controls="panel-region-東海"><span class="region-name">東海</span><span class="badge" aria-hidden="true">4</span><span class="sr-only">4記事</span><span class="chev" aria-hidden="true">▾</span></button></h3>
+      <div class="region-panel" id="panel-region-東海" role="region" aria-labelledby="toggle-region-東海" hidden>
       <ul class="pref-list">
         <li class="pref-row"><span class="pref-name">岐阜県</span><span class="article-links"><a class="area-link" href="./tokai/gifu/shirakawago/">白川郷（1泊2日）</a><a class="area-link" href="./tokai/gifu/gifu-city/">岐阜市（1泊2日）</a></span></li>
         <li class="pref-row"><span class="pref-name">愛知県</span><span class="article-links"><a class="area-link" href="./tokai/aichi/inuyama/">犬山（日帰り）</a></span></li>
         <li class="pref-row"><span class="pref-name">三重県</span><span class="article-links"><a class="area-link" href="./tokai/mie/kumano-ise/">熊野・伊勢（1泊2日）</a></span></li>
       </ul>
       <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">静岡県</span></p>
+      </div>
     </section>
 
-    <section class="region-row" id="region-近畿">
-      <h3 tabindex="-1">近畿 <span class="badge">3記事</span></h3>
+    <section class="region-row" id="region-近畿" data-accordion-group="domestic">
+      <h3><button type="button" class="region-toggle" id="toggle-region-近畿" aria-expanded="false" aria-controls="panel-region-近畿"><span class="region-name">近畿</span><span class="badge" aria-hidden="true">3</span><span class="sr-only">3記事</span><span class="chev" aria-hidden="true">▾</span></button></h3>
+      <div class="region-panel" id="panel-region-近畿" role="region" aria-labelledby="toggle-region-近畿" hidden>
       <ul class="pref-list">
         <li class="pref-row"><span class="pref-name">奈良県</span><span class="article-links"><a class="area-link" href="./kinki/nara/nara-horyuji/">奈良・法隆寺（2泊3日）</a></span></li>
         <li class="pref-row"><span class="pref-name">大阪府</span><span class="article-links"><a class="area-link" href="./kinki/osaka/osaka-tennoji/">大阪・天王寺（1泊2日）</a></span></li>
         <li class="pref-row"><span class="pref-name">和歌山県</span><span class="article-links"><a class="area-link" href="./kinki/wakayama/shirahama-kumano/">白浜・熊野（2泊3日）</a></span></li>
       </ul>
       <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">滋賀県</span><span class="pref-chip">京都府</span><span class="pref-chip">兵庫県</span></p>
+      </div>
     </section>
 
-    <section class="region-row" id="region-中国">
-      <h3 tabindex="-1">中国 <span class="badge">1記事</span></h3>
+    <section class="region-row" id="region-中国" data-accordion-group="domestic">
+      <h3><button type="button" class="region-toggle" id="toggle-region-中国" aria-expanded="false" aria-controls="panel-region-中国"><span class="region-name">中国</span><span class="badge" aria-hidden="true">1</span><span class="sr-only">1記事</span><span class="chev" aria-hidden="true">▾</span></button></h3>
+      <div class="region-panel" id="panel-region-中国" role="region" aria-labelledby="toggle-region-中国" hidden>
       <ul class="pref-list">
         <li class="pref-row"><span class="pref-name">岡山県</span><span class="article-links"><a class="area-link" href="./chugoku/okayama/okayama-kurashiki/">岡山・倉敷（1泊2日）</a></span></li>
       </ul>
       <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">鳥取県</span><span class="pref-chip">島根県</span><span class="pref-chip">広島県</span><span class="pref-chip">山口県</span></p>
+      </div>
     </section>
 
   <h2 class="section" id="overseas-section">海外</h2>
-  <p class="map-note">色のついた大陸をタップすると、その大陸の記事リストへ移動します。</p>
+  <p class="map-note">色のついた大陸をタップすると、その大陸の記事リストが開きます。大陸名の見出しをタップしても開閉できます。</p>
     <div class="world-map">
     <svg viewBox="0 0 720 360" role="group" aria-label="世界地図（六大州）">
       <rect class="ocean" x="0" y="0" width="720" height="360" rx="10"></rect>
@@ -363,14 +404,27 @@
     </svg>
   </div>
 
-    <section class="region-row" id="overseas-asia">
-      <h3 tabindex="-1">アジア <span class="badge">1記事</span></h3>
+  </div>
+
+  <div class="region-accordion" id="overseas-accordion">
+    <section class="region-row" id="overseas-asia" data-accordion-group="overseas">
+      <h3><button type="button" class="region-toggle" id="toggle-overseas-asia" aria-expanded="false" aria-controls="panel-overseas-asia"><span class="region-name">アジア</span><span class="badge" aria-hidden="true">1</span><span class="sr-only">1記事</span><span class="chev" aria-hidden="true">▾</span></button></h3>
+      <div class="region-panel" id="panel-overseas-asia" role="region" aria-labelledby="toggle-overseas-asia" hidden>
       <ul class="pref-list">
         <li class="pref-row"><span class="pref-name">シンガポール</span><span class="article-links"><a class="area-link" href="./asia/singapore/singapore/">シンガポール（2泊3日）</a></span></li>
       </ul>
+      </div>
     </section>
+  </div>
 
   <h2 class="section" id="series-section" tabindex="-1">シリーズ</h2>
+  <a class="series-card" href="./series/southeast-asia-2026/">
+    <span>
+      <h3>2026年9月 東南アジア周遊 タイ〜マレーシア〜シンガポール <span class="badge">1/3 公開中</span></h3>
+      <p>2026年9月16日〜27日 ／ タイ・マレーシア・シンガポールを国ごとに記録するシリーズ（シンガポール編のみ公開中）</p>
+    </span>
+    <span class="go">一覧を見る →</span>
+  </a>
   <a class="series-card" href="./series/spring-2025/">
     <span>
       <h3>2025年春 岡山〜愛知 9日間の旅 <span class="badge">7/7 公開中</span></h3>
@@ -506,7 +560,7 @@
             return { name: SERIES_NAME, y: window.scrollY, hash: '#series-section', focusEl: seriesSection };
           }
           var row = regionRows[0];
-          regionRows.forEach(function (r) { if (absTop(r) <= probe) row = r; });
+          regionRows.forEach(function (r) { var t = r.querySelector('.region-toggle') || r; if (absTop(t) <= probe) row = r; });
           if (!row) {
             return { name: SERIES_NAME, y: window.scrollY, hash: '#series-section', focusEl: seriesSection };
           }
@@ -514,7 +568,8 @@
             name: row.id.replace(/^region-/, ''),
             y: window.scrollY,
             hash: '#' + row.id,
-            focusEl: row.querySelector('h3') || row
+            rowId: row.id,
+            focusEl: row.querySelector('.region-toggle') || row.querySelector('h3') || row
           };
         }
         chips.forEach(function (chip) {
@@ -561,6 +616,9 @@
               mode = 'undoing';
               backToMap.setAttribute('hidden', '');
               history.replaceState(null, '', target.hash);
+              if (target.rowId) {
+                document.dispatchEvent(new CustomEvent('region-accordion:open', { detail: { id: target.rowId } }));
+              }
               scrollToY(target.y, function () {
                 mode = 'normal';
                 setNormalButton();
@@ -605,5 +663,93 @@
         e.preventDefault();
       });
     </script>
+
+    <script>
+      /* region accordion (2026-12-31): exclusive per group, map tap opens + scrolls */
+      (function () {
+        var rows = Array.prototype.slice.call(document.querySelectorAll('.region-row[data-accordion-group]'));
+        if (!rows.length) return;
+        function reducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+        function refreshNav() { window.dispatchEvent(new Event('scroll')); }
+        function setOpen(row, open) {
+          var btn = row.querySelector('.region-toggle');
+          var panel = row.querySelector('.region-panel');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          row.classList.toggle('is-open', open);
+          if (open) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', '');
+        }
+        function isOpen(row) { return row.querySelector('.region-toggle').getAttribute('aria-expanded') === 'true'; }
+        function openOnly(row) {
+          rows.forEach(function (r) {
+            if (r.getAttribute('data-accordion-group') === row.getAttribute('data-accordion-group')) {
+              setOpen(r, r === row);
+            }
+          });
+          refreshNav();
+        }
+        /* pin headings to pair rows; panel occupies the row under its pair */
+        function layout() {
+          var cols = window.innerWidth >= 720 ? 3 : (window.innerWidth < 360 ? 1 : 2);
+          ['domestic','overseas'].forEach(function (group) {
+            var list = rows.filter(function (r) { return r.getAttribute('data-accordion-group') === group; });
+            list.forEach(function (row, i) {
+              var h = row.querySelector('h3');
+              var panel = row.querySelector('.region-panel');
+              if (list.length === 1) {
+                h.style.gridRow = '1'; h.style.gridColumn = '1 / -1';
+                panel.style.gridRow = '2'; panel.style.gridColumn = '1 / -1';
+              } else {
+                var pair = Math.floor(i / cols);
+                h.style.gridRow = String(pair * 2 + 1);
+                h.style.gridColumn = String((i % cols) + 1);
+                panel.style.gridRow = String(pair * 2 + 2);
+                panel.style.gridColumn = '1 / -1';
+              }
+            });
+          });
+        }
+        rows.forEach(function (row) {
+          var btn = row.querySelector('.region-toggle');
+          btn.addEventListener('click', function () {
+            if (isOpen(row)) { setOpen(row, false); refreshNav(); }
+            else openOnly(row);
+            /* heading tap: no auto-scroll (stay in place) */
+          });
+        });
+        /* map tap: open target region only, scroll heading under sticky chips, move focus */
+        Array.prototype.forEach.call(
+          document.querySelectorAll('.region-map a.map-block, .world-map a.continent'),
+          function (link) {
+            link.addEventListener('click', function (e) {
+              var id = (link.getAttribute('href') || '').slice(1);
+              var row = document.getElementById(id);
+              if (!row || !row.classList.contains('region-row')) return;
+              e.preventDefault();
+              openOnly(row);
+              var top = row.querySelector('.region-toggle').getBoundingClientRect().top + window.scrollY - 72;
+              window.scrollTo({ top: Math.max(top, 0), behavior: reducedMotion() ? 'auto' : 'smooth' });
+              history.replaceState(null, '', '#' + id);
+              row.querySelector('.region-toggle').focus({ preventScroll: true });
+            });
+          });
+        /* deep link: #region-… / #overseas-… opens that region */
+        function openFromHash() {
+          if (!location.hash) return;
+          var row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (row && row.classList.contains('region-row')) openOnly(row);
+        }
+        /* back-to-map undo return reopens the region that was open (2026-12-31) */
+        document.addEventListener('region-accordion:open', function (e) {
+          var row = e.detail && document.getElementById(e.detail.id);
+          if (row && row.classList.contains('region-row')) openOnly(row);
+        });
+        window.addEventListener('hashchange', openFromHash);
+        window.addEventListener('resize', function () { layout(); refreshNav(); });
+        layout();
+        openFromHash();
+      })();
+    </script>
+    <noscript><style>.region-accordion .region-panel[hidden]{display:block !important;}</style></noscript>
   </body>
 </html>
