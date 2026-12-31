@@ -85,10 +85,6 @@
     .pref-name { padding-top:2px; }
   }
   #domestic-map { scroll-margin-top:16px; }
-  .back-to-map { position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:50; display:inline-flex; align-items:center; min-height:48px; padding:10px 18px; border-radius:999px; background:var(--ink); color:#fff; font-weight:700; font-size:.92rem; text-decoration:none; box-shadow:0 4px 16px rgba(43,38,32,.28); }
-  .back-to-map[hidden] { display:none; }
-  .back-to-map:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-  @media (prefers-reduced-motion:no-preference) { .back-to-map { transition:opacity .2s ease; } }
   footer { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem; }
   footer a { color:var(--accent); }
 .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}</style>
@@ -110,7 +106,47 @@
     <p class="about">A personal travel journal — only places I have actually visited, recorded with costs and times.</p>
   </header>
 
-  <div class="latest-row">
+  <nav class="anchor-chips" aria-label="Page navigation">
+    <a href="#latest" data-section="latest">Latest</a>
+    <a href="#domestic-map" data-section="domestic-map">Japan Map</a>
+    <a href="#series-section" data-section="series-section">Series</a>
+  </nav>
+  <style>
+    /* sticky anchor chips (2026-12-31): article sticky-bar style, portal palette */
+    .anchor-chips {
+      position:sticky; top:0; z-index:50;
+      display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      margin:18px -20px 4px; padding:6px 20px;
+      background:var(--card); border-bottom:1px solid var(--line);
+      box-shadow:0 2px 10px rgba(90,70,40,.07);
+    }
+    .anchor-chips::-webkit-scrollbar { display:none; }
+    .anchor-chips a:first-child { margin-left:auto; }
+    .anchor-chips a:last-child { margin-right:auto; }
+    .anchor-chips a {
+      flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 18px;
+      border-radius:999px; background:var(--accent-bg); border:1px solid #d8cdbb;
+      color:#5b4a2f; text-decoration:none; font-size:.95rem; font-weight:600; white-space:nowrap;
+    }
+    .anchor-chips a:active { background:#e8dcc3; }
+    .anchor-chips a[aria-current="true"] {
+      background:var(--accent-text); border-color:var(--accent-text); color:#fff;
+    }
+    #latest, #domestic-map, #series-section, #overseas-section, .region-row {
+      scroll-margin-top:72px;
+    }
+    @media (max-width:520px) {
+      .anchor-chips { padding:6px 12px; gap:6px; }
+      .anchor-chips a { padding:0 13px; font-size:.9rem; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      html { scroll-behavior:smooth; }
+      .anchor-chips a { transition:background-color .15s ease, color .15s ease; }
+    }
+  </style>
+
+  <div class="latest-row" id="latest">
   <a class="latest" href="./kinki/wakayama/shirahama-kumano/">
     <img src="./kinki/wakayama/shirahama-kumano/photos/hero-01.jpg" alt="Great torii of Oyunohara seen from the approach" width="1206" height="1351">
     <div class="body">
@@ -240,37 +276,52 @@
     <p>© 2026 YYIM2 — All text and photographs on this site are copyrighted by the author. Unauthorized reproduction, copying, or redistribution is prohibited.</p>
   </footer>
 </div>
-<a class="back-to-map" href="#domestic-map" hidden>↑ Back to map</a>
     <script>
-      /* back-to-map: show from region list through series, hide at map and overseas */
+      /* anchor chips scrollspy + explicit scroll (72px sticky offset) */
       (function () {
-        var btn = document.querySelector('.back-to-map');
-        var map = document.getElementById('domestic-map');
-        var rows = document.querySelectorAll('.region-row');
-        var end = document.getElementById('overseas-section');
-        if (!btn || !map || !rows.length || !end) return;
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.anchor-chips a[data-section]'));
+        var sections = chips.map(function (chip) {
+          return { chip: chip, el: document.getElementById(chip.getAttribute('data-section')) };
+        }).filter(function (s) { return s.el; });
+        if (!sections.length) return;
         var ticking = false;
         function update() {
           ticking = false;
-          var vh = window.innerHeight;
-          var listTop = rows[0].getBoundingClientRect().top;
-          var listBottom = rows[rows.length - 1].getBoundingClientRect().bottom;
-          var endTop = end.getBoundingClientRect().top;
-          var mapEl = document.getElementById('domestic-region-map');
-          var mapBottom = mapEl ? mapEl.getBoundingClientRect().bottom : map.getBoundingClientRect().bottom;
-          var show = listTop < vh * 0.85 && endTop > vh * 0.5 && mapBottom < 0;
-          btn.hidden = !show;
+          var line = window.scrollY + 72 + window.innerHeight * 0.25;
+          var current = sections[0];
+          sections.forEach(function (s) {
+            var top = s.el.getBoundingClientRect().top + window.scrollY;
+            if (top <= line) current = s;
+          });
+          var changed = current.chip.getAttribute('aria-current') !== 'true';
+          sections.forEach(function (s) {
+            if (s === current) s.chip.setAttribute('aria-current', 'true');
+            else s.chip.removeAttribute('aria-current');
+          });
+          if (changed) {
+            var nav = current.chip.parentNode;
+            var chipLeft = current.chip.offsetLeft;
+            var chipRight = chipLeft + current.chip.offsetWidth;
+            if (chipLeft < nav.scrollLeft) nav.scrollLeft = chipLeft - 12;
+            else if (chipRight > nav.scrollLeft + nav.clientWidth) {
+              nav.scrollLeft = chipRight - nav.clientWidth + 12;
+            }
+          }
         }
         function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function (e) {
+            var el = document.getElementById(chip.getAttribute('data-section'));
+            if (!el) return;
+            e.preventDefault();
+            var top = el.getBoundingClientRect().top + window.scrollY - 72;
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: Math.max(top, 0), behavior: reduced ? 'auto' : 'smooth' });
+            history.replaceState(null, '', chip.getAttribute('href'));
+          });
+        });
         window.addEventListener('scroll', request, { passive: true });
         window.addEventListener('resize', request);
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          map.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-          map.focus({ preventScroll: true });
-          history.replaceState(null, '', '#domestic-map');
-        });
         update();
       })();
     </script>
