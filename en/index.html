@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/" />
 <link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/" />
 <style>
-  :root { --paper:#faf7f1; --card:#ffffff; --ink:#2b2620; --muted:#6e6455; --line:#e5ddd0; --accent:#9a6a2f; --accent-bg:#f3e9d7; }
+  :root { --paper:#faf7f1; --card:#ffffff; --ink:#2b2620; --muted:#6e6455; --line:#e5ddd0; --accent:#9a6a2f; --accent-text:#8a5a1e; --accent-bg:#f3e9d7; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.7; font-size:16px; }
   .wrap { max-width:860px; margin:0 auto; padding:24px 20px 56px; }
@@ -54,25 +54,36 @@
   .map-note { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   .region-map { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:6px 0 4px; }
   .map-block { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; padding:6px 2px; min-width:0;
-    background:var(--card); border:1px solid var(--line); border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3; text-align:center;
+    background:transparent; border:1px solid transparent; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3; text-align:center;
     overflow-wrap:anywhere; hyphens:auto; }
   @media (max-width:520px) {
     header h1 { font-size:1.65rem; letter-spacing:.03em; }
     .region-map { gap:6px; }
     .map-block { font-size:.8rem; padding:6px 1px; }
-    .map-block small { font-size:.62rem; }
+    .map-block small { font-size:.7rem; }
   }
-  .map-block small { font-weight:400; font-size:.68rem; }
+  .map-block small { font-weight:400; font-size:.72rem; }
   .map-block.active { background:var(--accent-bg); border-color:var(--accent); color:var(--ink); }
-  .map-block.active small { color:var(--accent); font-weight:700; }
+  .map-block.active small { color:var(--accent-text); font-weight:700; }
   .map-count { display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:400; font-size:1.15rem; letter-spacing:.04em; line-height:1; }
   @media (max-width:520px) { .map-count { font-size:1rem; } }
-  .region-row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 18px 14px; margin:10px 0; }
-  .region-row h3 { margin:2px 0 4px; font-size:1.02rem; display:flex; align-items:center; gap:.6em; }
-  .region-row p { margin:0; color:var(--muted); font-size:.9rem; }
-  .badge { background:var(--accent); color:#fff; font-size:.68rem; padding:.12em .6em; border-radius:999px; letter-spacing:.05em; }
-  .area-link { color:var(--accent); font-weight:700; }
-  .pref-with { color:var(--ink); }
+  .region-row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px 16px; margin:10px 0; scroll-margin-top:16px; }
+  .region-row h3 { margin:2px 0 10px; font-size:1.02rem; display:flex; align-items:center; flex-wrap:wrap; gap:.6em; }
+  .region-row h3 .region-sub { color:var(--muted); font-size:.78rem; font-weight:400; }
+  .badge { background:var(--accent); color:#fff; font-size:.72rem; padding:.15em .65em; border-radius:999px; letter-spacing:.05em; }
+  .pref-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .pref-row { display:grid; grid-template-columns:6.5em 1fr; gap:10px; align-items:start; }
+  .pref-name { font-weight:700; padding-top:11px; line-height:1.35; }
+  .article-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .area-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid var(--accent); border-radius:999px; background:var(--accent-bg); color:var(--accent-text); font-weight:700; text-decoration:none; line-height:1.35; }
+  .unpublished { margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .unpublished .unpublished-label { margin-right:2px; }
+  .pref-chip { display:inline-flex; align-items:center; min-height:32px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--muted); line-height:1.3; }
+  @media (max-width:520px) {
+    .region-row { padding:14px; }
+    .pref-row { grid-template-columns:1fr; gap:4px; }
+    .pref-name { padding-top:2px; }
+  }
   footer { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem; }
   footer a { color:var(--accent); }
 .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}</style>
@@ -151,38 +162,53 @@
   <p class="map-note">The map shows roughly where each region sits. Tap a region to jump to its list.</p>
   <div class="region-map">
       <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="8 of 47 prefectures published"><span>8/47</span></div>
-      <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">Hokkaido<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">Tohoku<small>Coming soon</small></div>
+      <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">Hokkaido</div>
+      <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">Tohoku</div>
       <a class="map-block active" style="grid-column:5 / span 1;grid-row:3 / span 1;" href="#region-Kanto">Kanto<small>1 article</small></a>
-      <div class="map-block" style="grid-column:4 / span 1;grid-row:2 / span 1;">Hokuriku<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:4 / span 1;grid-row:3 / span 1;">Koshi-netsu<small>Coming soon</small></div>
+      <div class="map-block" style="grid-column:4 / span 1;grid-row:2 / span 1;">Hokuriku</div>
+      <div class="map-block" style="grid-column:4 / span 1;grid-row:3 / span 1;">Koshi-netsu</div>
       <a class="map-block active" style="grid-column:4 / span 1;grid-row:4 / span 1;" href="#region-Tokai">Tokai<small>4 articles</small></a>
       <a class="map-block active" style="grid-column:3 / span 1;grid-row:4 / span 1;" href="#region-Kinki">Kinki<small>3 articles</small></a>
       <a class="map-block active" style="grid-column:2 / span 1;grid-row:4 / span 1;" href="#region-Chugoku">Chugoku<small>1 article</small></a>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:5 / span 1;">Shikoku<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:1 / span 1;grid-row:4 / span 2;">Kyushu & Okinawa<small>Coming soon</small></div>
+      <div class="map-block" style="grid-column:3 / span 1;grid-row:5 / span 1;">Shikoku</div>
+      <div class="map-block" style="grid-column:1 / span 1;grid-row:4 / span 2;">Kyushu & Okinawa</div>
   </div>
 
     <section class="region-row" id="region-Kanto">
-      <h3>Kanto <span class="badge">1 article</span></h3>
-      <p><span class="pref-with">Ibaraki: <a class="area-link" href="./kanto/ibaraki/tsukuba/">Tsukuba (3 Days, 2 Nights)</a></span> ／ <span>Tokyo · Kanagawa · Chiba · Saitama · Gunma · Tochigi</span></p>
+      <h3>Kanto <span class="region-sub">Tokyo area</span> <span class="badge">1 article</span></h3>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">Ibaraki</span><span class="article-links"><a class="area-link" href="./kanto/ibaraki/tsukuba/">Tsukuba (3 Days, 2 Nights)</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">Not yet published:</span><span class="pref-chip">Tokyo</span><span class="pref-chip">Kanagawa</span><span class="pref-chip">Chiba</span><span class="pref-chip">Saitama</span><span class="pref-chip">Gunma</span><span class="pref-chip">Tochigi</span></p>
     </section>
 
     <section class="region-row" id="region-Tokai">
-      <h3>Tokai <span class="badge">4 articles</span></h3>
-      <p><span class="pref-with">Gifu: <a class="area-link" href="./tokai/gifu/shirakawago/">Shirakawa-go (2 Days, 1 Night)</a> · <a class="area-link" href="./tokai/gifu/gifu-city/">Gifu City (2 Days, 1 Night)</a></span> ／ <span class="pref-with">Aichi: <a class="area-link" href="./tokai/aichi/inuyama/">Inuyama (Day Trip)</a></span> ／ <span class="pref-with">Mie: <a class="area-link" href="./tokai/mie/kumano-ise/">Kumano &amp; Ise (2 Days, 1 Night)</a></span> ／ <span>Shizuoka</span></p>
+      <h3>Tokai <span class="region-sub">Central Honshu</span> <span class="badge">4 articles</span></h3>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">Gifu</span><span class="article-links"><a class="area-link" href="./tokai/gifu/shirakawago/">Shirakawa-go (2 Days, 1 Night)</a><a class="area-link" href="./tokai/gifu/gifu-city/">Gifu City (2 Days, 1 Night)</a></span></li>
+        <li class="pref-row"><span class="pref-name">Aichi</span><span class="article-links"><a class="area-link" href="./tokai/aichi/inuyama/">Inuyama (Day Trip)</a></span></li>
+        <li class="pref-row"><span class="pref-name">Mie</span><span class="article-links"><a class="area-link" href="./tokai/mie/kumano-ise/">Kumano &amp; Ise (2 Days, 1 Night)</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">Not yet published:</span><span class="pref-chip">Shizuoka</span></p>
     </section>
 
     <section class="region-row" id="region-Kinki">
-      <h3>Kinki <span class="badge">3 articles</span></h3>
-      <p><span class="pref-with">Nara: <a class="area-link" href="./kinki/nara/nara-horyuji/">Nara &amp; Horyuji (3 Days, 2 Nights)</a></span> ／ <span class="pref-with">Osaka: <a class="area-link" href="./kinki/osaka/osaka-tennoji/">Osaka &amp; Tennoji (2 Days, 1 Night)</a></span> ／ <span class="pref-with">Wakayama: <a class="area-link" href="./kinki/wakayama/shirahama-kumano/">Shirahama &amp; Kumano (3 Days, 2 Nights)</a></span> ／ <span>Shiga · Kyoto · Hyogo</span></p>
+      <h3>Kinki (Kansai) <span class="badge">3 articles</span></h3>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">Nara</span><span class="article-links"><a class="area-link" href="./kinki/nara/nara-horyuji/">Nara &amp; Horyuji (3 Days, 2 Nights)</a></span></li>
+        <li class="pref-row"><span class="pref-name">Osaka</span><span class="article-links"><a class="area-link" href="./kinki/osaka/osaka-tennoji/">Osaka &amp; Tennoji (2 Days, 1 Night)</a></span></li>
+        <li class="pref-row"><span class="pref-name">Wakayama</span><span class="article-links"><a class="area-link" href="./kinki/wakayama/shirahama-kumano/">Shirahama &amp; Kumano (3 Days, 2 Nights)</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">Not yet published:</span><span class="pref-chip">Shiga</span><span class="pref-chip">Kyoto</span><span class="pref-chip">Hyogo</span></p>
     </section>
 
     <section class="region-row" id="region-Chugoku">
-      <h3>Chugoku <span class="badge">1 article</span></h3>
-      <p><span class="pref-with">Okayama: <a class="area-link" href="./chugoku/okayama/okayama-kurashiki/">Okayama &amp; Kurashiki (2 Days, 1 Night)</a></span> ／ <span>Tottori · Shimane · Hiroshima · Yamaguchi</span></p>
+      <h3>Chugoku <span class="region-sub">Western Honshu</span> <span class="badge">1 article</span></h3>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">Okayama</span><span class="article-links"><a class="area-link" href="./chugoku/okayama/okayama-kurashiki/">Okayama &amp; Kurashiki (2 Days, 1 Night)</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">Not yet published:</span><span class="pref-chip">Tottori</span><span class="pref-chip">Shimane</span><span class="pref-chip">Hiroshima</span><span class="pref-chip">Yamaguchi</span></p>
     </section>
-
   <h2 class="section">Series</h2>
   <a class="series-card" href="./series/spring-2025/">
     <span>
@@ -195,12 +221,12 @@
   <h2 class="section">Overseas</h2>
   <p class="map-note">Overseas articles are coming soon.</p>
   <div class="region-map">
-      <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">North America<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:2 / span 1;grid-row:2 / span 1;">South America<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:1 / span 1;">Europe<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:2 / span 1;">Africa<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:4 / span 2;grid-row:1 / span 1;">Asia<small>Coming soon</small></div>
-      <div class="map-block" style="grid-column:5 / span 2;grid-row:2 / span 1;">Oceania<small>Coming soon</small></div>
+      <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">North America</div>
+      <div class="map-block" style="grid-column:2 / span 1;grid-row:2 / span 1;">South America</div>
+      <div class="map-block" style="grid-column:3 / span 1;grid-row:1 / span 1;">Europe</div>
+      <div class="map-block" style="grid-column:3 / span 1;grid-row:2 / span 1;">Africa</div>
+      <div class="map-block" style="grid-column:4 / span 2;grid-row:1 / span 1;">Asia</div>
+      <div class="map-block" style="grid-column:5 / span 2;grid-row:2 / span 1;">Oceania</div>
   </div>
 
   <footer>
