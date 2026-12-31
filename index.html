@@ -86,7 +86,24 @@
   #domestic-map { scroll-margin-top:16px; }
   footer { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem; }
   footer a { color:var(--accent); }
-.social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}</style>
+.social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}
+  /* 海外地図：六大州SVG（2026-12-31） */
+  .world-map { background:#f4f1e8; border:1px solid var(--line); border-radius:14px; padding:10px 6px 4px; margin:6px 0 4px; }
+  .world-map svg { display:block; width:100%; height:auto; }
+  .world-map .ocean { fill:#eef0e7; }
+  .world-map .graticule { stroke:#ddd5c2; stroke-width:1; stroke-dasharray:2 5; fill:none; }
+  .world-map .equator { stroke:#cfc3a8; stroke-width:1; stroke-dasharray:6 5; fill:none; }
+  .world-map .land { fill:#f3eee5; stroke:#c9b995; stroke-width:2; stroke-linejoin:round; }
+  .world-map .hit { fill:transparent; }
+  .world-map text { fill:var(--muted); font-weight:700; font-size:21px; text-anchor:middle; paint-order:stroke; stroke:#f4f1e8; stroke-width:5px; stroke-linejoin:round; pointer-events:none; }
+  .world-map .continent { cursor:default; }
+  .world-map .continent.active .land { fill:var(--accent-bg); stroke:var(--accent); stroke-width:3.5; }
+  .world-map .continent.active text { fill:var(--ink); }
+  .world-map .continent.active .count { fill:var(--accent-text); font-size:19px; }
+  .world-map a.continent { cursor:pointer; }
+  .world-map a.continent:focus-visible { outline:none; }
+  .world-map a.continent:focus-visible .land { stroke:var(--accent-text); stroke-width:4.5; }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0V2VYK5H71"></script>
 <script>
@@ -273,13 +290,75 @@
 
   <h2 class="section" id="overseas-section">海外</h2>
   <p class="map-note">海外の記事は準備中です。</p>
-  <div class="region-map">
-      <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">北アメリカ</div>
-      <div class="map-block" style="grid-column:2 / span 1;grid-row:2 / span 1;">南アメリカ</div>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:1 / span 1;">ヨーロッパ</div>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:2 / span 1;">アフリカ</div>
-      <div class="map-block" style="grid-column:4 / span 2;grid-row:1 / span 1;">アジア</div>
-      <div class="map-block" style="grid-column:5 / span 2;grid-row:2 / span 1;">オセアニア</div>
+    <div class="world-map">
+    <svg viewBox="0 0 720 360" role="img" aria-label="世界地図（六大州）">
+      <rect class="ocean" x="0" y="0" width="720" height="360" rx="10"></rect>
+      <!-- 経緯線（地図らしさの下地） -->
+      <path class="graticule" d="M40 0 V360 M100 0 V360 M160 0 V360 M220 0 V360 M280 0 V360 M340 0 V360 M400 0 V360 M460 0 V360 M520 0 V360 M580 0 V360 M640 0 V360 M700 0 V360"></path>
+      <path class="graticule" d="M0 54 H720 M0 127 H720 M0 274 H720"></path>
+      <path class="equator" d="M0 201 H720"></path>
+
+      <!-- アジア（大きい順に描き、小さい大陸を上に重ねる） -->
+      <g class="continent" id="c-asia">
+        <rect class="hit" x="415" y="15" width="300" height="190"></rect>
+        <path class="land" d="M464 32 L490 24 L520 17 L550 12 L580 22 L620 24 L660 29 L696 39 L696 44 L680 54 L664 54 L656 74 L652 59 L624 56 L622 78 L610 91 L600 98 L598 108 L598 115 L592 108 L584 108 L580 118 L584 127 L576 140 L560 152 L556 162 L558 172 L552 179 L546 186 L540 184 L540 196 L546 198 L542 189 L536 176 L534 164 L528 159 L524 149 L516 147 L512 152 L500 164 L494 181 L484 154 L472 140 L462 140 L454 137 L452 137 L458 147 L450 159 L436 167 L426 172 L424 164 L418 149 L410 132 L408 125 L412 113 L400 113 L394 110 L394 100 L412 100 L420 96 L434 93 L442 86 L450 76 L456 66 L460 49 Z"></path>
+        <path class="land" d="M530 189 L538 196 L548 208 L552 216 L546 211 L536 198 L530 191 Z"></path>
+        <path class="land" d="M558 198 L566 191 L574 186 L578 198 L574 208 L560 208 Z"></path>
+        <path class="land" d="M552 216 L568 218 L568 223 L552 221 Z"></path>
+        <path class="land" d="M578 201 L586 201 L582 208 L580 213 L578 206 Z"></path>
+        <path class="land" d="M600 125 L606 118 L614 115 L620 113 L622 103 L624 93 L620 93 L618 108 L612 118 L604 120 L600 123 Z"></path>
+        <path class="land" d="M620 98 L626 98 L630 93 L624 91 L620 93 Z"></path>
+        <path class="land" d="M580 157 L584 162 L584 169 L582 174 L580 169 L578 162 Z"></path>
+        <path class="land" d="M500 176 L504 179 L502 186 L500 184 Z"></path>
+        <text x="565" y="100">アジア</text>
+      </g>
+
+      <!-- 北アメリカ -->
+      <g class="continent" id="c-north-america">
+        <rect class="hit" x="0" y="20" width="250" height="165"></rect>
+        <path class="land" d="M4 39 L18 29 L50 29 L80 29 L104 32 L130 34 L152 32 L160 47 L156 61 L170 66 L182 76 L186 66 L200 59 L210 54 L220 74 L210 91 L200 98 L192 103 L188 115 L180 123 L178 137 L172 127 L162 127 L152 130 L146 137 L146 152 L152 157 L160 149 L166 149 L164 162 L174 164 L186 181 L174 179 L168 169 L156 164 L146 162 L136 157 L130 152 L124 145 L120 130 L112 123 L106 120 L96 110 L92 88 L84 74 L70 59 L40 54 L24 59 L10 54 Z"></path>
+        <path class="land" d="M224 44 L236 54 L252 54 L260 47 L276 34 L296 29 L300 15 L280 0 L250 5 L230 15 L224 29 Z"></path>
+        <path class="land" d="M120 142 L122 145 L116 130 L112 123 L110 125 L114 135 Z"></path>
+        <path class="land" d="M170 145 L192 152 L192 149 L170 147 Z"></path>
+        <text x="120" y="105">北アメリカ</text>
+      </g>
+
+      <!-- 南アメリカ -->
+      <g class="continent" id="c-south-america">
+        <rect class="hit" x="175" y="165" width="110" height="185"></rect>
+        <path class="land" d="M186 181 L196 172 L212 176 L236 189 L240 201 L252 208 L270 221 L262 238 L260 255 L244 265 L236 282 L224 296 L216 301 L210 311 L206 323 L204 336 L198 333 L192 323 L192 309 L194 292 L198 274 L200 250 L200 245 L190 238 L182 221 L178 211 L180 198 L186 191 Z"></path>
+        <text x="222" y="248">南アメリカ</text>
+      </g>
+
+      <!-- アフリカ -->
+      <g class="continent" id="c-africa">
+        <rect class="hit" x="295" y="108" width="160" height="195"></rect>
+        <path class="land" d="M328 115 L360 110 L362 118 L380 123 L400 125 L404 125 L410 132 L416 147 L420 164 L426 172 L436 174 L442 172 L436 189 L424 206 L420 225 L418 245 L412 255 L406 267 L396 282 L380 287 L374 279 L368 255 L364 238 L366 225 L358 203 L358 191 L344 186 L324 189 L314 181 L306 164 L308 149 L310 135 L320 125 Z"></path>
+        <path class="land" d="M428 240 L438 235 L440 250 L434 260 L430 262 L428 250 Z"></path>
+        <text x="378" y="205">アフリカ</text>
+      </g>
+
+      <!-- ヨーロッパ（小さいので上に） -->
+      <g class="continent" id="c-europe">
+        <rect class="hit" x="300" y="10" width="170" height="105"></rect>
+        <path class="land" d="M322 110 L322 96 L336 93 L330 83 L338 78 L346 74 L354 69 L356 61 L354 59 L350 54 L356 47 L366 37 L376 32 L392 27 L402 29 L416 39 L428 34 L446 34 L464 32 L460 49 L456 66 L450 76 L442 86 L434 93 L420 96 L418 86 L404 88 L396 100 L392 103 L386 110 L384 110 L382 103 L378 98 L376 103 L372 108 L370 103 L368 98 L364 93 L356 93 L354 93 L346 96 L346 98 L340 105 L336 110 L328 113 Z"></path>
+        <path class="land" d="M330 78 L334 71 L330 66 L334 59 L338 61 L340 71 L342 76 Z"></path>
+        <path class="land" d="M320 74 L328 74 L328 66 L324 66 L320 69 Z"></path>
+        <path class="land" d="M296 44 L312 44 L312 39 L296 39 Z"></path>
+        <text x="388" y="80">ヨーロッパ</text>
+      </g>
+
+      <!-- オセアニア（小さいので上に） -->
+      <g class="continent" id="c-oceania">
+        <rect class="hit" x="545" y="205" width="170" height="130"></rect>
+        <path class="land" d="M566 255 L568 270 L570 284 L576 287 L588 282 L600 279 L610 287 L616 289 L620 294 L630 294 L640 292 L646 279 L646 267 L642 260 L638 250 L632 247 L624 228 L624 243 L612 238 L610 230 L604 228 L600 233 L592 235 L584 243 L576 250 Z"></path>
+        <path class="land" d="M630 301 L636 301 L634 309 L630 306 Z"></path>
+        <path class="land" d="M602 203 L612 206 L622 208 L632 216 L640 223 L634 223 L624 221 L614 218 L604 211 Z"></path>
+        <path class="land" d="M686 287 L696 292 L692 299 L688 301 L686 296 Z"></path>
+        <path class="land" d="M674 314 L684 309 L688 304 L682 304 L676 309 Z"></path>
+        <text x="608" y="272">オセアニア</text>
+      </g>
+    </svg>
   </div>
 
   <footer>
