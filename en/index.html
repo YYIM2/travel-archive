@@ -223,7 +223,7 @@
     <span class="go">View series →</span>
   </a>
 
-  <h2 class="section">Overseas</h2>
+  <h2 class="section" id="overseas-section">Overseas</h2>
   <p class="map-note">Overseas articles are coming soon.</p>
   <div class="region-map">
       <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">North America</div>
@@ -242,12 +242,12 @@
 </div>
 <a class="back-to-map" href="#domestic-map" hidden>↑ Back to map</a>
     <script>
-      /* back-to-map: show only while the region list is on screen */
+      /* back-to-map: show from region list through series, hide at map and overseas */
       (function () {
         var btn = document.querySelector('.back-to-map');
         var map = document.getElementById('domestic-map');
         var rows = document.querySelectorAll('.region-row');
-        var end = document.getElementById('series-section');
+        var end = document.getElementById('overseas-section');
         if (!btn || !map || !rows.length || !end) return;
         var ticking = false;
         function update() {
@@ -258,7 +258,7 @@
           var endTop = end.getBoundingClientRect().top;
           var mapEl = document.getElementById('domestic-region-map');
           var mapBottom = mapEl ? mapEl.getBoundingClientRect().bottom : map.getBoundingClientRect().bottom;
-          var show = listTop < vh * 0.85 && listBottom > 0 && endTop > vh * 0.5 && mapBottom < 0;
+          var show = listTop < vh * 0.85 && endTop > vh * 0.5 && mapBottom < 0;
           btn.hidden = !show;
         }
         function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
