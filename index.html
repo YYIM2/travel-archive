@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="en" href="https://yyim2.github.io/travel-archive/en/" />
 <link rel="alternate" hreflang="x-default" href="https://yyim2.github.io/travel-archive/" />
 <style>
-  :root { --paper:#faf7f1; --card:#ffffff; --ink:#2b2620; --muted:#6e6455; --line:#e5ddd0; --accent:#9a6a2f; --accent-bg:#f3e9d7; }
+  :root { --paper:#faf7f1; --card:#ffffff; --ink:#2b2620; --muted:#6e6455; --line:#e5ddd0; --accent:#9a6a2f; --accent-text:#8a5a1e; --accent-bg:#f3e9d7; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.7; font-size:16px; }
   .wrap { max-width:860px; margin:0 auto; padding:24px 20px 56px; }
@@ -54,25 +54,35 @@
   .map-note { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   .region-map { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:6px 0 4px; }
   .map-block { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; padding:6px 2px; min-width:0;
-    background:var(--card); border:1px solid var(--line); border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3;
+    background:transparent; border:1px solid transparent; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.3;
     overflow-wrap:anywhere; }
   @media (max-width:520px) {
     .region-map { gap:6px; }
     .map-block { font-size:.85rem; padding:6px 1px; }
-    .map-block small { font-size:.62rem; }
+    .map-block small { font-size:.7rem; }
   }
-  .map-block small { font-weight:400; font-size:.68rem; }
+  .map-block small { font-weight:400; font-size:.72rem; }
   .map-block.active { background:var(--accent-bg); border-color:var(--accent); color:var(--ink); }
-  .map-block.active small { color:var(--accent); font-weight:700; }
+  .map-block.active small { color:var(--accent-text); font-weight:700; }
   .map-count { display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:400; font-size:1.15rem; letter-spacing:.04em; line-height:1; }
   @media (max-width:520px) { .map-count { font-size:1rem; } }
-  .region-row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 18px 14px; margin:10px 0; }
-  .region-row h3 { margin:2px 0 4px; font-size:1.02rem; display:flex; align-items:center; gap:.6em; }
-  .region-row p { margin:0; color:var(--muted); font-size:.9rem; }
-  .badge { background:var(--accent); color:#fff; font-size:.68rem; padding:.12em .6em; border-radius:999px; letter-spacing:.05em; }
-  .soon { color:#b3a893; font-size:.72rem; font-weight:400; }
-  .area-link { color:var(--accent); font-weight:700; }
-  .pref-with { color:var(--ink); }
+  .region-row { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px 16px; margin:10px 0; scroll-margin-top:16px; }
+  .region-row h3 { margin:2px 0 10px; font-size:1.02rem; display:flex; align-items:center; flex-wrap:wrap; gap:.6em; }
+  .region-row h3 .region-sub { color:var(--muted); font-size:.78rem; font-weight:400; }
+  .badge { background:var(--accent); color:#fff; font-size:.72rem; padding:.15em .65em; border-radius:999px; letter-spacing:.05em; }
+  .pref-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .pref-row { display:grid; grid-template-columns:6.5em 1fr; gap:10px; align-items:start; }
+  .pref-name { font-weight:700; padding-top:11px; line-height:1.35; }
+  .article-links { display:flex; flex-wrap:wrap; gap:8px; }
+  .area-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border:1px solid var(--accent); border-radius:999px; background:var(--accent-bg); color:var(--accent-text); font-weight:700; text-decoration:none; line-height:1.35; }
+  .unpublished { margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); color:var(--muted); font-size:.85rem; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .unpublished .unpublished-label { margin-right:2px; }
+  .pref-chip { display:inline-flex; align-items:center; min-height:32px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--muted); line-height:1.3; }
+  @media (max-width:520px) {
+    .region-row { padding:14px; }
+    .pref-row { grid-template-columns:1fr; gap:4px; }
+    .pref-name { padding-top:2px; }
+  }
   footer { margin-top:44px; text-align:center; color:var(--muted); font-size:.85rem; }
   footer a { color:var(--accent); }
 .social-links{display:flex;gap:1.4em;flex-wrap:wrap}.social-links a{display:inline-flex;align-items:center;gap:.45em;min-height:44px}.social-links svg{flex:none}</style>
@@ -151,38 +161,53 @@
   <p class="map-note">地図は地域の位置関係の目安です。タップすると、その地域の都道府県リストへ移動します。</p>
   <div class="region-map">
       <div class="map-count" style="grid-column:1 / span 2;grid-row:1 / span 2;" role="img" aria-label="公開中の都道府県 8/47"><span>8/47</span></div>
-      <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">北海道<small>準備中</small></div>
-      <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">東北<small>準備中</small></div>
+      <div class="map-block" style="grid-column:5 / span 2;grid-row:1 / span 1;">北海道</div>
+      <div class="map-block" style="grid-column:5 / span 1;grid-row:2 / span 1;">東北</div>
       <a class="map-block active" style="grid-column:5 / span 1;grid-row:3 / span 1;" href="#region-関東">関東<small>1記事</small></a>
-      <div class="map-block" style="grid-column:4 / span 1;grid-row:2 / span 1;">北陸<small>準備中</small></div>
-      <div class="map-block" style="grid-column:4 / span 1;grid-row:3 / span 1;">甲信越<small>準備中</small></div>
+      <div class="map-block" style="grid-column:4 / span 1;grid-row:2 / span 1;">北陸</div>
+      <div class="map-block" style="grid-column:4 / span 1;grid-row:3 / span 1;">甲信越</div>
       <a class="map-block active" style="grid-column:4 / span 1;grid-row:4 / span 1;" href="#region-東海">東海<small>4記事</small></a>
       <a class="map-block active" style="grid-column:3 / span 1;grid-row:4 / span 1;" href="#region-近畿">近畿<small>3記事</small></a>
       <a class="map-block active" style="grid-column:2 / span 1;grid-row:4 / span 1;" href="#region-中国">中国<small>1記事</small></a>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:5 / span 1;">四国<small>準備中</small></div>
-      <div class="map-block" style="grid-column:1 / span 1;grid-row:4 / span 2;">九州・沖縄<small>準備中</small></div>
+      <div class="map-block" style="grid-column:3 / span 1;grid-row:5 / span 1;">四国</div>
+      <div class="map-block" style="grid-column:1 / span 1;grid-row:4 / span 2;">九州・沖縄</div>
   </div>
 
     <section class="region-row" id="region-関東">
       <h3>関東 <span class="badge">1記事</span></h3>
-      <p><span class="pref-with">茨城県：<a class="area-link" href="./kanto/ibaraki/tsukuba/">つくば（2泊3日）</a></span> ／ <span class="prefs">東京都・神奈川県・千葉県・埼玉県・群馬県・栃木県</span></p>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">茨城県</span><span class="article-links"><a class="area-link" href="./kanto/ibaraki/tsukuba/">つくば（2泊3日）</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">東京都</span><span class="pref-chip">神奈川県</span><span class="pref-chip">千葉県</span><span class="pref-chip">埼玉県</span><span class="pref-chip">群馬県</span><span class="pref-chip">栃木県</span></p>
     </section>
 
     <section class="region-row" id="region-東海">
       <h3>東海 <span class="badge">4記事</span></h3>
-      <p><span class="pref-with">岐阜県：<a class="area-link" href="./tokai/gifu/shirakawago/">白川郷（1泊2日）</a>・<a class="area-link" href="./tokai/gifu/gifu-city/">岐阜市（1泊2日）</a></span> ／ <span class="pref-with">愛知県：<a class="area-link" href="./tokai/aichi/inuyama/">犬山（日帰り）</a></span> ／ <span class="pref-with">三重県：<a class="area-link" href="./tokai/mie/kumano-ise/">熊野・伊勢（1泊2日）</a></span> ／ <span class="prefs">静岡県</span></p>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">岐阜県</span><span class="article-links"><a class="area-link" href="./tokai/gifu/shirakawago/">白川郷（1泊2日）</a><a class="area-link" href="./tokai/gifu/gifu-city/">岐阜市（1泊2日）</a></span></li>
+        <li class="pref-row"><span class="pref-name">愛知県</span><span class="article-links"><a class="area-link" href="./tokai/aichi/inuyama/">犬山（日帰り）</a></span></li>
+        <li class="pref-row"><span class="pref-name">三重県</span><span class="article-links"><a class="area-link" href="./tokai/mie/kumano-ise/">熊野・伊勢（1泊2日）</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">静岡県</span></p>
     </section>
 
     <section class="region-row" id="region-近畿">
       <h3>近畿 <span class="badge">3記事</span></h3>
-      <p><span class="pref-with">奈良県：<a class="area-link" href="./kinki/nara/nara-horyuji/">奈良・法隆寺（2泊3日）</a></span> ／ <span class="pref-with">大阪府：<a class="area-link" href="./kinki/osaka/osaka-tennoji/">大阪・天王寺（1泊2日）</a></span> ／ <span class="pref-with">和歌山県：<a class="area-link" href="./kinki/wakayama/shirahama-kumano/">白浜・熊野（2泊3日）</a></span> ／ <span class="prefs">滋賀県・京都府・兵庫県</span></p>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">奈良県</span><span class="article-links"><a class="area-link" href="./kinki/nara/nara-horyuji/">奈良・法隆寺（2泊3日）</a></span></li>
+        <li class="pref-row"><span class="pref-name">大阪府</span><span class="article-links"><a class="area-link" href="./kinki/osaka/osaka-tennoji/">大阪・天王寺（1泊2日）</a></span></li>
+        <li class="pref-row"><span class="pref-name">和歌山県</span><span class="article-links"><a class="area-link" href="./kinki/wakayama/shirahama-kumano/">白浜・熊野（2泊3日）</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">滋賀県</span><span class="pref-chip">京都府</span><span class="pref-chip">兵庫県</span></p>
     </section>
 
     <section class="region-row" id="region-中国">
       <h3>中国 <span class="badge">1記事</span></h3>
-      <p><span class="pref-with">岡山県：<a class="area-link" href="./chugoku/okayama/okayama-kurashiki/">岡山・倉敷（1泊2日）</a></span> ／ <span class="prefs">鳥取県・島根県・広島県・山口県</span></p>
+      <ul class="pref-list">
+        <li class="pref-row"><span class="pref-name">岡山県</span><span class="article-links"><a class="area-link" href="./chugoku/okayama/okayama-kurashiki/">岡山・倉敷（1泊2日）</a></span></li>
+      </ul>
+      <p class="unpublished"><span class="unpublished-label">記事未公開：</span><span class="pref-chip">鳥取県</span><span class="pref-chip">島根県</span><span class="pref-chip">広島県</span><span class="pref-chip">山口県</span></p>
     </section>
-
   <h2 class="section">シリーズ</h2>
   <a class="series-card" href="./series/spring-2025/">
     <span>
@@ -195,12 +220,12 @@
   <h2 class="section">海外</h2>
   <p class="map-note">海外の記事は準備中です。</p>
   <div class="region-map">
-      <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">北アメリカ<small>準備中</small></div>
-      <div class="map-block" style="grid-column:2 / span 1;grid-row:2 / span 1;">南アメリカ<small>準備中</small></div>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:1 / span 1;">ヨーロッパ<small>準備中</small></div>
-      <div class="map-block" style="grid-column:3 / span 1;grid-row:2 / span 1;">アフリカ<small>準備中</small></div>
-      <div class="map-block" style="grid-column:4 / span 2;grid-row:1 / span 1;">アジア<small>準備中</small></div>
-      <div class="map-block" style="grid-column:5 / span 2;grid-row:2 / span 1;">オセアニア<small>準備中</small></div>
+      <div class="map-block" style="grid-column:1 / span 2;grid-row:1 / span 1;">北アメリカ</div>
+      <div class="map-block" style="grid-column:2 / span 1;grid-row:2 / span 1;">南アメリカ</div>
+      <div class="map-block" style="grid-column:3 / span 1;grid-row:1 / span 1;">ヨーロッパ</div>
+      <div class="map-block" style="grid-column:3 / span 1;grid-row:2 / span 1;">アフリカ</div>
+      <div class="map-block" style="grid-column:4 / span 2;grid-row:1 / span 1;">アジア</div>
+      <div class="map-block" style="grid-column:5 / span 2;grid-row:2 / span 1;">オセアニア</div>
   </div>
 
   <footer>
